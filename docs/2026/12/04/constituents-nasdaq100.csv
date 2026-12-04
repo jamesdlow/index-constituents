@@ -22,14 +22,14 @@ CRWD,"CrowdStrike Holdings, Inc. Class A Common Stock"
 AMGN,Amgen Inc
 TXN,Texas Instruments Incorporated
 AMAT,Applied Materials Inc
+LRCX,Lam Research Corp
 NFLX,NetFlix Inc
 LIN,Linde plc Ordinary Share
-LRCX,Lam Research Corp
 GILD,Gilead Sciences Inc
 PEP,"PepsiCo, Inc."
 KLAC,KLA Corporation Common Stock
-TMUS,"T-Mobile US, Inc."
 SHOP,Shopify Inc. Class A subordinate voting shares
+TMUS,"T-Mobile US, Inc."
 QCOM,Qualcomm Inc
 ARM,Arm Holdings plc American Depositary Shares
 ADI,"Analog Devices, Inc."
@@ -37,14 +37,14 @@ ISRG,Intuitive Surgical Inc.
 VRTX,Vertex Pharmaceuticals Inc
 MRVL,"Marvell Technology, Inc. Common Stock"
 ADP,Automatic Data Processing
-APP,Applovin Corporation Class A Common Stock
 SBUX,Starbucks Corp
 FTNT,"Fortinet, Inc."
+APP,Applovin Corporation Class A Common Stock
 STX,Seagate Technology Holdings PLC Ordinary Shares (Ireland)
 PDD,PDD Holdings Inc. American Depositary Shares
 WDC,Western Digital Corp.
-BKNG,Booking Holdings Inc. Common Stock
 SNDK,Sandisk Corporation Common Stock
+BKNG,Booking Holdings Inc. Common Stock
 MAR,Marriott International Class A Common Stock
 ABNB,"Airbnb, Inc. Class A Common Stock"
 REGN,Regeneron Pharmaceuticals Inc
@@ -58,11 +58,11 @@ ADBE,Adobe Inc.
 MDLZ,"Mondelez International, Inc. Class A"
 CDNS,Cadence Design Systems
 SNPS,Synopsys Inc
-DASH,"DoorDash, Inc. Class A Common Stock"
-MELI,"Mercado Libre, Inc"
-HON,"Honeywell International, Inc."
-ORLY,"O'Reilly Automotive, Inc."
 INTU,Intuit Inc
+DASH,"DoorDash, Inc. Class A Common Stock"
+HON,"Honeywell International, Inc."
+MELI,"Mercado Libre, Inc"
+ORLY,"O'Reilly Automotive, Inc."
 AEP,"American Electric Power Company, Inc."
 NXPI,NXP Semiconductors N.V.
 DDOG,"Datadog, Inc. Class A Common Stock"
@@ -74,21 +74,21 @@ IDXX,Idexx Laboratories Inc
 HONA,Honeywell Aerospace Inc. Common Stock
 CCEP,Coca-Cola Europacific Partners plc Ordinary Shares
 XEL,"Xcel Energy, Inc."
-ADSK,Autodesk Inc
 LITE,Lumentum Holdings Inc. Common Stock
+ADSK,Autodesk Inc
 KDP,Keurig Dr Pepper Inc.
 FANG,"Diamondback Energy, Inc."
 ROP,"Roper Technologies, Inc. Common Stock"
+BKR,Baker Hughes Company
 TRI,Thomson Reuters Corporation Common Shares
 PYPL,"PayPal Holdings, Inc. Common Stock"
-BKR,Baker Hughes Company
 EXC,Exelon Corporation
 FER,Ferrovial N.V. Ordinary Shares
 TTWO,Take-Two Interactive Software Inc
 WDAY,"Workday, Inc. Class A Common Stock"
 PAYX,Paychex Inc
-GEHC,GE HealthCare Technologies Inc. Common Stock
 RKLB,Rocket Lab Corporation Common Stock
+GEHC,GE HealthCare Technologies Inc. Common Stock
 ODFL,Old Dominion Freight Line
 TER,"Teradyne, Inc. Common Stock"
 MCHP,Microchip Technology Inc
