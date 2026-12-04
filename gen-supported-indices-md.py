@@ -13,7 +13,7 @@ df = pd.read_csv('supported-indices.csv', skipinitialspace=True)
 def gen_download_links(code, file_formats):
     str_download = ''
     for file_format in file_formats:
-        url = f'https://jamesdlow.github.io/index-constituents/constituents-{code}.{file_format}'
+        url = f'https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-{code}.{file_format}'
         str_download += f'[{file_format}]({url}) / '
 
     return str_download[:-3]

@@ -1,7 +1,6 @@
 # index-constituents
 
 [![update-daily](https://github.com/jamesdlow/index-constituents/actions/workflows/update-daily.yml/badge.svg)](https://github.com/jamesdlow/index-constituents/actions/workflows/update-daily.yml)
-[![Website](https://img.shields.io/badge/Visit-Website-blue?logo=github)](https://jamesdlow.github.io/index-constituents/)
 
 Current and historical constituents of popular stock indices, as CSV and JSON files, updated daily.
 All symbols use [Yahoo Finance](https://finance.yahoo.com/) format (for example `AAPL`, `SAP.DE`, `7203.T`, `BHP.AX`).
@@ -18,41 +17,43 @@ On top of both, this fork adds:
 * **Russell 2000, EURO STOXX 50, Nikkei 225 and TOPIX.**
 * **IBEX 35 and S&P/ASX 200** actually published. They were in the original's code, but Wikipedia rejected its generic user agent, so the files were never written.
 * A **minimum row count** for each index, so a broken or blocked source page never overwrites good data with a short or empty list.
-* A website and README table generated from `supported-indices.csv`.
+* A README table (and optional GitHub Pages site) generated from `supported-indices.csv`.
 
 The goal is a free, dependable list of index members for stock screening apps. It is not a licensed data feed: see [Data sources](#data-sources) for where each list comes from and its limits.
 
 ## Supported indices
 
-| Code        | Name                          | Start      | Download                                                                                                                                                                  |
-|:------------|:------------------------------|:-----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| csi300      | CSI 300 (沪深300)               | 2023/07    | [json](https://jamesdlow.github.io/index-constituents/constituents-csi300.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-csi300.csv)           |
-| csi500      | CSI 500 (中证500)               | 2024/02    | [json](https://jamesdlow.github.io/index-constituents/constituents-csi500.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-csi500.csv)           |
-| csi1000     | CSI 1000 (中证1000)             | 2024/02    | [json](https://jamesdlow.github.io/index-constituents/constituents-csi1000.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-csi1000.csv)         |
-| sse         | SSE (上证综指)                    | 2023/07    | [json](https://jamesdlow.github.io/index-constituents/constituents-sse.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-sse.csv)                 |
-| szse        | SZSE (深证成指)                   | 2023/07    | [json](https://jamesdlow.github.io/index-constituents/constituents-szse.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-szse.csv)               |
-| nasdaq100   | NASDAQ 100                    | 1995/01/27 | [json](https://jamesdlow.github.io/index-constituents/constituents-nasdaq100.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nasdaq100.csv)     |
-| sp500       | S&P 500                       | 1970/03/05 | [json](https://jamesdlow.github.io/index-constituents/constituents-sp500.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-sp500.csv)             |
-| dowjones    | Dow Jones                     | 1982/08/30 | [json](https://jamesdlow.github.io/index-constituents/constituents-dowjones.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-dowjones.csv)       |
-| russell2000 | Russell 2000                  | 2026/12    | [json](https://jamesdlow.github.io/index-constituents/constituents-russell2000.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-russell2000.csv) |
-| dax         | DAX                           | 1987/12/30 | [json](https://jamesdlow.github.io/index-constituents/constituents-dax.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-dax.csv)                 |
-| hsi         | HSI (恒生指数)                    | 2024/01    | [json](https://jamesdlow.github.io/index-constituents/constituents-hsi.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-hsi.csv)                 |
-| ftse100     | FTSE 100                      | 1984/01/03 | [json](https://jamesdlow.github.io/index-constituents/constituents-ftse100.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-ftse100.csv)         |
-| ftsemib     | FTSE MIB                      | 2026/04    | [json](https://jamesdlow.github.io/index-constituents/constituents-ftsemib.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-ftsemib.csv)         |
-| eurostoxx50 | EURO STOXX 50                 | 2026/12    | [json](https://jamesdlow.github.io/index-constituents/constituents-eurostoxx50.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-eurostoxx50.csv) |
-| ibex35      | IBEX 35                       | 2026/12    | [json](https://jamesdlow.github.io/index-constituents/constituents-ibex35.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-ibex35.csv)           |
-| omxs30      | OMXS30                        | 2009/06/11 | [json](https://jamesdlow.github.io/index-constituents/constituents-omxs30.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-omxs30.csv)           |
-| nikkei225   | Nikkei 225                    | 2026/12    | [json](https://jamesdlow.github.io/index-constituents/constituents-nikkei225.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nikkei225.csv)     |
-| topix       | TOPIX                         | 2026/12    | [json](https://jamesdlow.github.io/index-constituents/constituents-topix.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-topix.csv)             |
-| asx200      | S&P/ASX 200                   | 2026/12    | [json](https://jamesdlow.github.io/index-constituents/constituents-asx200.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-asx200.csv)           |
-| nifty50     | NIFTY 50                      | 2008/01    | [json](https://jamesdlow.github.io/index-constituents/constituents-nifty50.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nifty50.csv)         |
-| nqglci      | NASDAQ Global Large Cap Index | 2012/12/12 | [json](https://jamesdlow.github.io/index-constituents/constituents-nqglci.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nqglci.csv)           |
-| nqbr        | NASDAQ Brazil Index           | 2012/12/03 | [json](https://jamesdlow.github.io/index-constituents/constituents-nqbr.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nqbr.csv)               |
-| nqbrlc      | NASDAQ Brazil Large Cap Index | 2012/12/03 | [json](https://jamesdlow.github.io/index-constituents/constituents-nqbrlc.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nqbrlc.csv)           |
-| nqca        | NASDAQ Canada Index           | 2012/12/03 | [json](https://jamesdlow.github.io/index-constituents/constituents-nqca.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nqca.csv)               |
-| nqcalc      | NASDAQ Canada Large Cap Index | 2012/12/03 | [json](https://jamesdlow.github.io/index-constituents/constituents-nqcalc.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nqcalc.csv)           |
-| nqmx        | NASDAQ Mexico Index           | 2012/12/03 | [json](https://jamesdlow.github.io/index-constituents/constituents-nqmx.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nqmx.csv)               |
-| nqmxlc      | NASDAQ Mexico Large Cap Index | 2012/12/03 | [json](https://jamesdlow.github.io/index-constituents/constituents-nqmxlc.json) / [csv](https://jamesdlow.github.io/index-constituents/constituents-nqmxlc.csv)           |
+Download links point at the files in this repository via `raw.githubusercontent.com`. GitHub caches them for about 5 minutes, so a new update can take a few minutes to appear.
+
+| Code        | Name                          | Start      | Download                                                                                                                                                                                                                      |
+|:------------|:------------------------------|:-----------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| csi300      | CSI 300 (沪深300)               | 2023/07    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi300.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi300.csv)           |
+| csi500      | CSI 500 (中证500)               | 2024/02    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi500.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi500.csv)           |
+| csi1000     | CSI 1000 (中证1000)             | 2024/02    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi1000.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi1000.csv)         |
+| sse         | SSE (上证综指)                    | 2023/07    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sse.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sse.csv)                 |
+| szse        | SZSE (深证成指)                   | 2023/07    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-szse.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-szse.csv)               |
+| nasdaq100   | NASDAQ 100                    | 1995/01/27 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nasdaq100.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nasdaq100.csv)     |
+| sp500       | S&P 500                       | 1970/03/05 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sp500.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sp500.csv)             |
+| dowjones    | Dow Jones                     | 1982/08/30 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-dowjones.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-dowjones.csv)       |
+| russell2000 | Russell 2000                  | 2026/12    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-russell2000.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-russell2000.csv) |
+| dax         | DAX                           | 1987/12/30 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-dax.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-dax.csv)                 |
+| hsi         | HSI (恒生指数)                    | 2024/01    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-hsi.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-hsi.csv)                 |
+| ftse100     | FTSE 100                      | 1984/01/03 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-ftse100.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-ftse100.csv)         |
+| ftsemib     | FTSE MIB                      | 2026/04    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-ftsemib.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-ftsemib.csv)         |
+| eurostoxx50 | EURO STOXX 50                 | 2026/12    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-eurostoxx50.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-eurostoxx50.csv) |
+| ibex35      | IBEX 35                       | 2026/12    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-ibex35.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-ibex35.csv)           |
+| omxs30      | OMXS30                        | 2009/06/11 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-omxs30.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-omxs30.csv)           |
+| nikkei225   | Nikkei 225                    | 2026/12    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nikkei225.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nikkei225.csv)     |
+| topix       | TOPIX                         | 2026/12    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-topix.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-topix.csv)             |
+| asx200      | S&P/ASX 200                   | 2026/12    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-asx200.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-asx200.csv)           |
+| nifty50     | NIFTY 50                      | 2008/01    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nifty50.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nifty50.csv)         |
+| nqglci      | NASDAQ Global Large Cap Index | 2012/12/12 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqglci.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqglci.csv)           |
+| nqbr        | NASDAQ Brazil Index           | 2012/12/03 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqbr.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqbr.csv)               |
+| nqbrlc      | NASDAQ Brazil Large Cap Index | 2012/12/03 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqbrlc.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqbrlc.csv)           |
+| nqca        | NASDAQ Canada Index           | 2012/12/03 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqca.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqca.csv)               |
+| nqcalc      | NASDAQ Canada Large Cap Index | 2012/12/03 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqcalc.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqcalc.csv)           |
+| nqmx        | NASDAQ Mexico Index           | 2012/12/03 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqmx.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqmx.csv)               |
+| nqmxlc      | NASDAQ Mexico Large Cap Index | 2012/12/03 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqmxlc.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nqmxlc.csv)           |
 
 ## Usage
 
@@ -60,7 +61,7 @@ The goal is a free, dependable list of index members for stock screening apps. I
 Use the links above. The URLs follow one pattern:
 
 ```sh
-wget https://jamesdlow.github.io/index-constituents/constituents-$CODE.$FORMAT
+wget https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-$CODE.$FORMAT
 ```
 
 ### Use in your program
@@ -68,10 +69,16 @@ wget https://jamesdlow.github.io/index-constituents/constituents-$CODE.$FORMAT
 ```python
 import pandas as pd
 
-df = pd.read_csv("https://jamesdlow.github.io/index-constituents/constituents-sp500.csv")
+df = pd.read_csv("https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sp500.csv")
 ```
 
 Each file has two columns, `Symbol` and `Name`.
+
+For heavier use, cache the files in your own backend, or use the jsDelivr CDN, which serves the same paths (its branch cache can lag by up to about 12 hours):
+
+```sh
+https://cdn.jsdelivr.net/gh/jamesdlow/index-constituents@main/docs/constituents-$CODE.$FORMAT
+```
 
 ### Build it yourself
 Python 3.10 or later. Install [requirements.txt](./requirements.txt), then:
@@ -87,9 +94,9 @@ This writes `docs/constituents-<code>.csv` and `.json`. An index whose source fa
 
 ```sh
 # daily snapshot
-https://jamesdlow.github.io/index-constituents/$YYYY/$MM/$DD/constituents-$CODE.$FORMAT
+https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/$YYYY/$MM/$DD/constituents-$CODE.$FORMAT
 # monthly snapshot (the first of each month)
-https://jamesdlow.github.io/index-constituents/$YYYY/$MM/constituents-$CODE.$FORMAT
+https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/$YYYY/$MM/constituents-$CODE.$FORMAT
 ```
 
 The GitHub Action runs `update-daily.sh` every day at 22:00 UTC. It fetches every index, copies the results into the daily folder and, on the first run of a month, into the monthly folder.
@@ -122,7 +129,7 @@ Index providers own their indices and usually license constituent data commercia
 1. Add a row to `INDICES` in `get-constituents.py`: code, name, fetch function, minimum rows. Reuse a parser (`wikipedia(...)`, `nasdaqomx(...)`, `get_constituents_from_ishares(...)`) where one fits.
 2. Add the index to `supported-indices.csv`.
 3. Run `./get-constituents.py <code>` and check the output.
-4. Regenerate the docs: `./gen-index-html.py`, and paste the output of `./gen-supported-indices-md.py` into this README.
+4. Paste the output of `./gen-supported-indices-md.py` into this README. If you publish the GitHub Pages site, also run `./gen-index-html.py`.
 
 ## Credits
 * [yfiua](https://github.com/yfiua), original author
