@@ -137,7 +137,7 @@ df = pd.read_csv(f"{BASE}/{path}/constituents-sp500.csv")
 
 The GitHub Action runs `update-daily.sh` every day at 22:00 UTC: `get-constituents.py` fetches every index and records the result in `updated.json`, then `update-archive.py` copies each list that differs from its latest snapshot into `docs/YYYY/MM/DD/` and adds it to `snapshots.json`.
 
-Older parts of the archive, from before this change, hold a copy for every day (jcoffi's fork) or the first of every month (yfiua, `$PATH` like `2023/07`). Those files are still there; `snapshots.json` lists only the ones where the list changed. To rebuild it from the files: `./update-archive.py --rebuild`.
+Snapshots from before this fork come from jcoffi's daily archive (`$PATH` like `2024/06/24`) and yfiua's monthly archive (`$PATH` like `2023/07`, taken on the 1st). Copies identical to the snapshot before them were removed; they remain in git history. To rebuild `snapshots.json` from the files: `./update-archive.py --rebuild`.
 
 History for an index starts at its **Start** date above. Dates before this repository began collecting were backfilled by jcoffi's fork from published change lists; those reconstructions are useful for research but are less reliable than the snapshots taken on the day.
 
