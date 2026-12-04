@@ -151,7 +151,8 @@ History for an index starts at its **Start** date above. Dates before this repos
 |:--|:--|:--|
 | S&P 500, NASDAQ 100, Dow Jones | [Slickcharts](https://www.slickcharts.com/) | |
 | Russell 2000 | [iShares Russell 2000 ETF (IWM) holdings](https://www.ishares.com/us/products/239710/ishares-russell-2000-etf) | FTSE Russell no longer posts free full membership lists. IWM samples the index, so a few dozen of its smallest members can be missing. Cash, futures, CVRs and other non-stock lines are removed. |
-| DAX, FTSE 100, Hang Seng | [Bloomberg](https://www.bloomberg.com/) | Bloomberg blocks many non-cloud IP addresses; it works from GitHub Actions. |
+| DAX, FTSE 100 | [Wikipedia](https://en.wikipedia.org/) | Bloomberg, the source before, blocks scripts. DAX members all get `.DE` (Xetra). |
+| Hang Seng | [Hang Seng Indexes](https://www.hsi.com.hk/) | The JSON feed behind its constituents page. |
 | EURO STOXX 50, IBEX 35, FTSE MIB, S&P/ASX 200 | Wikipedia | STOXX shows only the top 10 members without registering. Wikipedia lists are community maintained and can lag an index change by a few days. |
 | OMXS30, Nasdaq Brazil / Canada / Mexico / Global | [Nasdaq OMX index site](https://indexes.nasdaqomx.com/) | Daily weightings export. |
 | Nikkei 225 | [Nikkei Indexes](https://indexes.nikkei.co.jp/en/nkave/) | Official weights file, English names. |

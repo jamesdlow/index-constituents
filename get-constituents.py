@@ -89,6 +89,8 @@ def get_constituents_from_slickcharts(url, headers=None):
 
 
 def get_constituents_from_bloomberg(url, headers=None, converter=None):
+    # No longer used for daily fetches (Bloomberg returns 403 to scripts);
+    # kept for get-constituents-historical.py, which parses archived copies.
     selector_yml = '''
                     Symbol:
                         css: 'div.security-summary a.security-summary__ticker'
@@ -113,7 +115,7 @@ def get_constituents_from_bloomberg(url, headers=None, converter=None):
     return df
 
 
-def get_constituents_from_wikipedia(url, headers=None, suffix=''):
+def get_constituents_from_wikipedia(url, headers=None, suffix='', converter=None):
     r = requests.get(url, headers=headers or WIKIPEDIA_HEADERS, timeout=30)
     r.raise_for_status()
     tables = pd.read_html(io.StringIO(r.text))
@@ -128,6 +130,8 @@ def get_constituents_from_wikipedia(url, headers=None, suffix=''):
             df['Symbol'] = df['Symbol'].astype(str).str.strip()
             if suffix:
                 df['Symbol'] = df['Symbol'].str.replace(re.escape(suffix) + '$', '', regex=True) + suffix
+            if converter:
+                df['Symbol'] = df['Symbol'].apply(converter)
             return df
     raise ValueError(f'Could not find table on {url}')
 
@@ -244,6 +248,19 @@ def get_constituents_topix():
     return df.reset_index(drop=True)
 
 
+def get_constituents_hsi():
+    # Hang Seng Indexes' own site feeds its constituent page from this JSON
+    # API. Yahoo pads Hong Kong codes to four digits: 5 -> 0005.HK.
+    url = ('https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/'
+           'product-data/pub/constituent/metadata/v2?data=rt&seriesCode=hsi&language=en-hk')
+    r = requests.get(url, headers=browser_headers(), timeout=30)
+    r.raise_for_status()
+    rows = r.json()['data']['viewConsDetail']['00001.00']
+    df = pd.DataFrame({'Symbol': [str(x['stockCode']).zfill(4) + '.HK' for x in rows],
+                       'Name': [x['stockName'] for x in rows]})
+    return df.drop_duplicates('Symbol').sort_values('Symbol').reset_index(drop=True)
+
+
 def get_constituents_nikkei225():
     # Nikkei's own constituent weight file (English names).
     url = 'https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_stock_average_weight_en.csv'
@@ -262,10 +279,6 @@ def get_constituents_nikkei225():
 # A result with fewer rows than the minimum counts as a failed fetch, so a
 # broken page never overwrites good data with a short or empty list.
 
-def bloomberg(ticker, converter):
-    return lambda: get_constituents_from_bloomberg(f'https://www.bloomberg.com/quote/{ticker}:IND/members', converter=converter)
-
-
 def csindex(code):
     return lambda: get_constituents_from_csindex(f'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/{code}cons.xls')
 
@@ -274,8 +287,8 @@ def slickcharts(page):
     return lambda: get_constituents_from_slickcharts(f'https://www.slickcharts.com/{page}')
 
 
-def wikipedia(page, suffix=''):
-    return lambda: get_constituents_from_wikipedia(f'https://en.wikipedia.org/wiki/{page}', suffix=suffix)
+def wikipedia(page, suffix='', converter=None):
+    return lambda: get_constituents_from_wikipedia(f'https://en.wikipedia.org/wiki/{page}', suffix=suffix, converter=converter)
 
 
 def nasdaqomx(symbol, suffix):
@@ -283,10 +296,13 @@ def nasdaqomx(symbol, suffix):
 
 
 INDICES = [
-    # Bloomberg (spaced out below to avoid being rate limited)
-    ('dax', 'DAX', bloomberg('DAX', lambda s: s.replace(':GR', '.DE')), 40),
-    ('hsi', 'Hang Seng Index', bloomberg('HSI', lambda s: s.rjust(7, '0').replace(':', '.')), 50),
-    ('ftse100', 'FTSE 100', bloomberg('UKX', lambda s: s.replace(':LN', '.L')), 95),
+    # Europe and Hong Kong majors
+    # DAX prices come from Xetra, so every member gets .DE (Wikipedia lists
+    # Airbus as AIR.PA). FTSE 100 tickers are bare EPICs; Yahoo writes
+    # BT.A as BT-A.L.
+    ('dax', 'DAX', wikipedia('DAX', converter=lambda s: re.sub(r'\.[A-Z]+$', '', s) + '.DE'), 40),
+    ('hsi', 'Hang Seng Index', get_constituents_hsi, 70),
+    ('ftse100', 'FTSE 100', wikipedia('FTSE_100_Index', converter=lambda s: s.replace('.', '-') + '.L'), 95),
 
     # China
     ('csi300', 'CSI 300', csindex('000300'), 290),
@@ -322,9 +338,6 @@ INDICES = [
     ('nqmx', 'NASDAQ Mexico Index', nasdaqomx('NQMX', '.MX'), 10),
     ('nqmxlc', 'NASDAQ Mexico Large Cap Index', nasdaqomx('NQMXLC', '.MX'), 10),
 ]
-
-BLOOMBERG_CODES = {'dax', 'hsi', 'ftse100'}
-
 
 UPDATED_FILE = 'docs/updated.json'
 
@@ -398,8 +411,6 @@ if __name__ == '__main__':
         record_fetch(updated, code, name, count, error)
         if error:
             status = 1
-        if code in BLOOMBERG_CODES:
-            time.sleep(random.paretovariate(2) * 5)
 
     save_updated(updated)
     print('Done.')
