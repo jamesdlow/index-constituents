@@ -26,9 +26,10 @@ except FileNotFoundError:
 
 
 def updated_cell(code):
-    # Date of the last successful fetch; flagged if the latest attempt failed.
+    # Date the member list last changed (its newest archived snapshot);
+    # flagged if the latest fetch attempt failed.
     info = updated.get(code, {})
-    date = (info.get('last_fetched') or '')[:10] or '–'
+    date = info.get('last_changed') or '–'
     if info.get('ok') is False:
         date += ' ⚠️'
     return date

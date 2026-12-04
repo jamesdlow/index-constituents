@@ -25,7 +25,7 @@ The goal is a free, dependable list of index members for stock screening apps. I
 
 Download links point at the files in this repository via `raw.githubusercontent.com`. GitHub caches them for about 5 minutes, so a new update can take a few minutes to appear.
 
-**Updated** is the date of the last successful fetch, refreshed by each daily run (⚠️ means the latest attempt failed and the list is from that date). **Source** is where the list comes from; see [Data sources](#data-sources) for caveats.
+**Updated** is the date the member list last changed, that is, the date of its newest snapshot in the [historical data](#historical-data). Lists are checked every day; a date weeks back just means no members have been added or removed since. ⚠️ means the latest daily check failed, so the list may be out of date: see `last_fetched` and `error` in [updated.json](#freshness-updatedjson). **Source** is where the list comes from; see [Data sources](#data-sources) for caveats.
 
 <!-- supported-indices:start -->
 | Code        | Name                          | Start      | Updated    | Source                                                                                              | Download                                                                                                                                                                                                                      |
