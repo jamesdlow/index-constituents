@@ -319,6 +319,9 @@ INDICES = [
 
     # Europe
     ('eurostoxx50', 'EURO STOXX 50', wikipedia('EURO_STOXX_50'), 50),
+    # Euronext's own composition feed is encrypted; its member list matched
+    # Wikipedia's when this was added (Dec 2026).
+    ('cac40', 'CAC 40', wikipedia('CAC_40'), 40),
     ('ibex35', 'IBEX 35', wikipedia('IBEX_35'), 35),
     ('ftsemib', 'FTSE MIB', wikipedia('FTSE_MIB'), 40),
     ('omxs30', 'OMXS30', nasdaqomx('OMXS30', '.ST'), 30),
