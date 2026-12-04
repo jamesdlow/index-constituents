@@ -20,8 +20,8 @@ Key points from `.github/copilot-instructions.md`:
 ## Project Layout
 
 - `get-constituents.py`: main scraper; parsers plus an `INDICES` table (code, name, fetcher, minimum rows); writes `docs/constituents-*.{csv,json}`.
-- `supported-indices.csv`: source of truth for supported indices (code/name/start).
-- `gen-supported-indices-md.py`: prints a markdown table (to stdout) from `supported-indices.csv`.
+- `supported-indices.csv`: source of truth for supported indices (code/name/start/source/source URL).
+- `gen-supported-indices-md.py`: builds the README table from `supported-indices.csv` and `docs/updated.json`; `--write` replaces it in README.md between the `supported-indices` markers.
 - `gen-index-html.py`: regenerates `docs/index.html` from `supported-indices.csv`.
 - `docs/`: GitHub Pages site and generated data (current + dated snapshots).
 - `update-daily.sh`: wrapper that runs `get-constituents.py` (which records fetch status in `docs/updated.json`) then `update-archive.py`.
@@ -97,8 +97,8 @@ If you add a lint tool (ruff/black), do it intentionally and wire it via config 
 ## Working With Generated Files
 
 - `docs/` is primarily generated. Prefer regenerating outputs via scripts instead of hand-editing.
-- `gen-supported-indices-md.py` prints the Supported Indices table to stdout; if README needs updating,
-  run it and paste/patch the resulting markdown table into `README.md`.
+- `gen-supported-indices-md.py --write` rebuilds the Supported Indices table in `README.md`;
+  `update-daily.sh` runs it after each fetch so the Updated column stays current.
 
 ## Coding Style Guidelines
 
@@ -151,14 +151,14 @@ This codebase is script-first and pragmatic. Maintain existing conventions in `g
 
 ## Adding a New Index (Checklist)
 
-1. Add a row to `supported-indices.csv` (Code, Name, Start).
+1. Add a row to `supported-indices.csv` (Code, Name, Start, Source, Source URL).
 2. Implement `get_constituents_<code>()` in `get-constituents.py`.
 3. Wire it into the `__main__` section so outputs are written to:
    - `docs/constituents-<code>.csv`
    - `docs/constituents-<code>.json`
 4. Regenerate outputs: `.venv/bin/python get-constituents.py`.
 5. Update `README.md` Supported Indices table by running:
-   - `.venv/bin/python gen-supported-indices-md.py` (then paste/patch output).
+   - `.venv/bin/python gen-supported-indices-md.py --write`.
 6. If the website list (`docs/index.html`) is meant to include the new index, update it consistently.
 
 ## Historical Data Backfilling

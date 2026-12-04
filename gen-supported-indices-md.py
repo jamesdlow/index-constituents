@@ -1,24 +1,55 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Build the "Supported indices" table from supported-indices.csv and
+# docs/updated.json.
+#   ./gen-supported-indices-md.py           print the table
+#   ./gen-supported-indices-md.py --write   replace the table in README.md
+#                                           (between the supported-indices
+#                                           markers); update-daily.sh runs this
+
+import json
+import sys
 
 import pandas as pd
 
-# params
-file_formats = ['json', 'csv']
+RAW = 'https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs'
+START = '<!-- supported-indices:start -->'
+END = '<!-- supported-indices:end -->'
 
-# read the csv file into a dataframe
-df = pd.read_csv('supported-indices.csv', skipinitialspace=True)
+df = pd.read_csv('supported-indices.csv', skipinitialspace=True, dtype=str)
 
-# generate string of download links
-def gen_download_links(code, file_formats):
-    str_download = ''
-    for file_format in file_formats:
-        url = f'https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-{code}.{file_format}'
-        str_download += f'[{file_format}]({url}) / '
+try:
+    with open('docs/updated.json', encoding='utf-8') as f:
+        updated = json.load(f)
+except FileNotFoundError:
+    updated = {}
 
-    return str_download[:-3]
 
-# for each row in the dataframe generate string of download links
-df['Download'] = df.apply(lambda row: gen_download_links(row['Code'], file_formats), axis=1)
+def updated_cell(code):
+    # Date of the last successful fetch; flagged if the latest attempt failed.
+    info = updated.get(code, {})
+    date = (info.get('last_fetched') or '')[:10] or '–'
+    if info.get('ok') is False:
+        date += ' ⚠️'
+    return date
 
-print(df.to_markdown(index=False))
+
+table = pd.DataFrame({
+    'Code': df['Code'],
+    'Name': df['Name'],
+    'Start': df['Start'],
+    'Updated': df['Code'].map(updated_cell),
+    'Source': [f'[{s}]({u})' for s, u in zip(df['Source'], df['Source URL'])],
+    'Download': [' / '.join(f'[{fmt}]({RAW}/constituents-{c}.{fmt})' for fmt in ('json', 'csv')) for c in df['Code']],
+}).to_markdown(index=False)
+
+if '--write' not in sys.argv:
+    print(table)
+    sys.exit()
+
+with open('README.md', encoding='utf-8') as f:
+    readme = f.read()
+before, rest = readme.split(START, 1)
+_, after = rest.split(END, 1)
+with open('README.md', 'w', encoding='utf-8') as f:
+    f.write(f'{before}{START}\n{table}\n{END}{after}')

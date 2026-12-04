@@ -21,6 +21,9 @@ fetch_status=$?
 # docs/snapshots.json and docs/updated.json
 ./update-archive.py || fetch_status=1
 
+# refresh the Updated column of the README's Supported indices table
+./gen-supported-indices-md.py --write || fetch_status=1
+
 # update timestamp in index.html
 ./update-timestamp.sh
 
