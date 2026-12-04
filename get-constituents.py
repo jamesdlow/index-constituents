@@ -11,6 +11,7 @@
 
 import datetime
 import io
+import json
 import random
 import re
 import sys
@@ -325,8 +326,17 @@ INDICES = [
 BLOOMBERG_CODES = {'dax', 'hsi', 'ftse100'}
 
 
+UPDATED_FILE = 'docs/updated.json'
+
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
 def fetch_and_save(code, name, fetch_func, min_rows):
+    # Returns (number of constituents, None) on success or (None, error).
     print(f'Fetching the constituents of {name}...')
+    error = None
     for i in range(n_retries):
         try:
             df = fetch_func()
@@ -336,26 +346,61 @@ def fetch_and_save(code, name, fetch_func, min_rows):
             df.to_csv(f'docs/constituents-{code}.csv', index=False)
             df.to_json(f'docs/constituents-{code}.json', orient='records')
             print(f'  {len(df)} constituents')
-            return True
+            return len(df), None
         except Exception as e:
+            error = str(e)
             print(f'  Attempt {i+1} failed: {e}')
             if i < n_retries - 1:
                 time.sleep(random.paretovariate(2) * 5)
     print(f'Failed to fetch the constituents of {name}.')
-    return False
+    return None, error
+
+
+def record_fetch(updated, code, name, count, error):
+    # docs/updated.json keeps, for each index, when it was last fetched
+    # successfully and whether the latest attempt worked. update-archive.py
+    # adds when its membership last changed.
+    entry = updated.setdefault(code, {})
+    entry['name'] = name
+    entry['last_attempt'] = utc_now()
+    entry['ok'] = error is None
+    entry['error'] = error
+    if error is None:
+        entry['last_fetched'] = entry['last_attempt']
+        entry['count'] = count
+
+
+def load_updated():
+    try:
+        with open(UPDATED_FILE, encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
+def save_updated(updated):
+    order = [code for code, _, _, _ in INDICES]
+    updated = {code: updated[code] for code in sorted(updated, key=lambda c: order.index(c) if c in order else len(order))}
+    with open(UPDATED_FILE, 'w', encoding='utf-8') as f:
+        json.dump(updated, f, ensure_ascii=False, indent=2)
+        f.write('\n')
 
 
 if __name__ == '__main__':
     # Optionally fetch only some indices: ./get-constituents.py topix nikkei225
     only = set(sys.argv[1:])
     status = 0
+    updated = load_updated()
     for code, name, func, min_rows in INDICES:
         if only and code not in only:
             continue
-        if not fetch_and_save(code, name, func, min_rows):
+        count, error = fetch_and_save(code, name, func, min_rows)
+        record_fetch(updated, code, name, count, error)
+        if error:
             status = 1
         if code in BLOOMBERG_CODES:
             time.sleep(random.paretovariate(2) * 5)
 
+    save_updated(updated)
     print('Done.')
     sys.exit(status)

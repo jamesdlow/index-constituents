@@ -1,7 +1,6 @@
 #!/bin/sh
-# Fetch every index, then archive today's files under docs/YYYY/MM/DD and,
-# on the first run of each month, under docs/YYYY/MM (the original monthly
-# archive layout from yfiua/index-constituents).
+# Fetch every index, then archive the lists that changed under
+# docs/YYYY/MM/DD (see update-archive.py).
 # Run in UTC to align with the GitHub Actions schedule.
 if [ -n "$DATE_OVERRIDE" ]; then
   year=$(date -u -d "$DATE_OVERRIDE" +%Y)
@@ -14,19 +13,13 @@ else
 fi
 echo "Date: $year-$month-$day"
 
-mkdir -p "docs/$year/$month/$day"
-
 # retrieve data
 ./get-constituents.py
 fetch_status=$?
 
-# daily archive
-cp docs/constituents-*.csv docs/constituents-*.json "docs/$year/$month/$day/"
-
-# monthly archive: keep the first snapshot of the month
-for f in docs/constituents-*.csv docs/constituents-*.json; do
-  [ -e "docs/$year/$month/$(basename "$f")" ] || cp "$f" "docs/$year/$month/"
-done
+# archive the lists that changed under docs/YYYY/MM/DD and update
+# docs/snapshots.json and docs/updated.json
+./update-archive.py || fetch_status=1
 
 # update timestamp in index.html
 ./update-timestamp.sh

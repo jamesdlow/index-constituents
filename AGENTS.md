@@ -24,7 +24,8 @@ Key points from `.github/copilot-instructions.md`:
 - `gen-supported-indices-md.py`: prints a markdown table (to stdout) from `supported-indices.csv`.
 - `gen-index-html.py`: regenerates `docs/index.html` from `supported-indices.csv`.
 - `docs/`: GitHub Pages site and generated data (current + dated snapshots).
-- `update-daily.sh`: wrapper that runs `get-constituents.py` then snapshots files into `docs/YYYY/MM/DD/`.
+- `update-daily.sh`: wrapper that runs `get-constituents.py` (which records fetch status in `docs/updated.json`) then `update-archive.py`.
+- `update-archive.py`: copies only the lists that changed into `docs/YYYY/MM/DD/` and indexes them in `docs/snapshots.json`; `--rebuild` rescans the archive.
 - `update-timestamp.sh` + `gen-footer.py`: update `docs/index.html` footer timestamp.
 - `.github/workflows/update-daily.yml`: scheduled daily run and auto-commit.
 

@@ -90,16 +90,54 @@ Python 3.10 or later. Install [requirements.txt](./requirements.txt), then:
 
 This writes `docs/constituents-<code>.csv` and `.json`. An index whose source fails, or returns fewer rows than expected, keeps its previous file and makes the script exit with status 1.
 
-## Historical data
+## Freshness: updated.json
 
-```sh
-# daily snapshot
-https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/$YYYY/$MM/$DD/constituents-$CODE.$FORMAT
-# monthly snapshot (the first of each month)
-https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/$YYYY/$MM/constituents-$CODE.$FORMAT
+[`docs/updated.json`](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/updated.json) says, for each index, how current its list is:
+
+```json
+"sp500": {
+  "name": "S&P 500",
+  "last_attempt": "2026-12-05T22:04:11Z",
+  "ok": true,
+  "error": null,
+  "last_fetched": "2026-12-05T22:04:11Z",
+  "count": 503,
+  "last_changed": "2026-09-22"
+}
 ```
 
-The GitHub Action runs `update-daily.sh` every day at 22:00 UTC. It fetches every index, copies the results into the daily folder and, on the first run of a month, into the monthly folder.
+* `last_fetched`: the last time the list was fetched successfully. If it is old, the source has been failing and the list may be stale.
+* `ok` and `error`: whether the latest attempt worked, and why not.
+* `last_changed`: the date membership last changed, which is the date of the newest archived snapshot.
+
+## Historical data
+
+A snapshot is archived only on days an index's list **changes**, at:
+
+```sh
+https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/$PATH/constituents-$CODE.$FORMAT
+```
+
+[`docs/snapshots.json`](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/snapshots.json) lists every snapshot of each index, oldest first, with its date and `$PATH`:
+
+```json
+"sp500": [{"date":"1957-03-04","path":"1957/03/04"}, ... ,{"date":"2026-09-22","path":"2026/09/22"}]
+```
+
+To get an index **as of a date**, take the last entry whose `date` is on or before that date, and download that `path`. For example, in Python:
+
+```python
+import pandas as pd, requests
+
+BASE = "https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs"
+snapshots = requests.get(f"{BASE}/snapshots.json").json()["sp500"]
+path = [s for s in snapshots if s["date"] <= "2024-06-30"][-1]["path"]
+df = pd.read_csv(f"{BASE}/{path}/constituents-sp500.csv")
+```
+
+The GitHub Action runs `update-daily.sh` every day at 22:00 UTC: `get-constituents.py` fetches every index and records the result in `updated.json`, then `update-archive.py` copies each list that differs from its latest snapshot into `docs/YYYY/MM/DD/` and adds it to `snapshots.json`.
+
+Older parts of the archive, from before this change, hold a copy for every day (jcoffi's fork) or the first of every month (yfiua, `$PATH` like `2023/07`). Those files are still there; `snapshots.json` lists only the ones where the list changed. To rebuild it from the files: `./update-archive.py --rebuild`.
 
 History for an index starts at its **Start** date above. Dates before this repository began collecting were backfilled by jcoffi's fork from published change lists; those reconstructions are useful for research but are less reliable than the snapshots taken on the day.
 
