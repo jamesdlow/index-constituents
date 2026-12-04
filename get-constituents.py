@@ -1,45 +1,69 @@
 #!/usr/bin/env python3
 # coding: utf-8
+#
+# Fetch the current constituents of each supported index and write them to
+# docs/constituents-<code>.csv and docs/constituents-<code>.json.
+#
+# Every symbol is written in Yahoo Finance format (e.g. AAPL, SAP.DE, 7203.T).
+# Add an index by writing a fetch function (or reusing a parser below) and
+# adding a row to INDICES at the bottom of this file, then to
+# supported-indices.csv.
 
-import pandas as pd
+import datetime
+import io
 import random
-import requests
+import re
 import sys
 import time
-from io import StringIO
-from selectorlib import Extractor
+
+import pandas as pd
+import requests
 from fake_useragent import UserAgent
+from selectorlib import Extractor
 
 ua = UserAgent()
 n_retries = 5
+
+# Wikipedia asks automated clients to identify themselves.
+WIKIPEDIA_HEADERS = {'User-Agent': 'index-constituents/1.0 (https://github.com/jamesdlow/index-constituents)'}
+
+
+def browser_headers():
+    return {'User-Agent': ua.random}
+
 
 # --- Parsers ---
 
 def get_constituents_from_csindex(url, headers=None):
     def convert_symbol_csindex(symbol):
-        match symbol[0]:
-            case '0' | '3': return symbol + '.SZ'
-            case '6': return symbol + '.SS'
-            case '4' | '8': return symbol + '.BJ'
+        if symbol[0] in '03':
+            return symbol + '.SZ'
+        if symbol[0] == '6':
+            return symbol + '.SS'
+        if symbol[0] in '48':
+            return symbol + '.BJ'
         return symbol
 
-    r = requests.get(url, headers=headers)
+    r = requests.get(url, headers=headers or browser_headers(), timeout=30)
     r.raise_for_status()
-    df = pd.read_excel(r.content, dtype=str)
-    
-    # Handle potentially garbled or translated headers
-    cols = df.columns
-    sym_idx, name_idx = 0, 1
-    for i, col in enumerate(cols):
-        if 'Constituent Code' in col or '证券代码' in col or '成份券代码' in col:
+    df = pd.read_excel(io.BytesIO(r.content), dtype=str)
+
+    # Handle potentially garbled or translated headers. Take the first match:
+    # the files also carry an English name column after the Chinese one.
+    sym_idx, name_idx = None, None
+    for i, col in enumerate(df.columns):
+        if sym_idx is None and ('Constituent Code' in col or '证券代码' in col or '成份券代码' in col):
             sym_idx = i
-        if 'Constituent Name' in col or '证券简称' in col or '成份券名称' in col:
+        if name_idx is None and ('Constituent Name' in col or '证券简称' in col or '成份券名称' in col):
             name_idx = i
-            
+    sym_idx = 0 if sym_idx is None else sym_idx
+    name_idx = 1 if name_idx is None else name_idx
+
     df = df.iloc[:, [sym_idx, name_idx]]
     df.columns = ['Symbol', 'Name']
     df['Symbol'] = df['Symbol'].apply(convert_symbol_csindex)
     return df
+
 
 def get_constituents_from_slickcharts(url, headers=None):
     selector_yml = '''
@@ -53,11 +77,15 @@ def get_constituents_from_slickcharts(url, headers=None):
                         type: Text
                    '''
     e = Extractor.from_yaml_string(selector_yml)
-    if not headers: headers = { 'User-Agent' : ua.random }
-    r = requests.get(url, headers=headers)
+    r = requests.get(url, headers=headers or browser_headers(), timeout=30)
     r.raise_for_status()
     data = e.extract(r.text)
-    return pd.DataFrame(data)
+    symbols = data.get('Symbol') or []
+    names = data.get('Name') or []
+    if len(symbols) != len(names):
+        raise ValueError(f'{len(symbols)} symbols but {len(names)} names on {url}')
+    return pd.DataFrame({'Symbol': symbols, 'Name': names})
+
 
 def get_constituents_from_bloomberg(url, headers=None, converter=None):
     selector_yml = '''
@@ -71,96 +99,263 @@ def get_constituents_from_bloomberg(url, headers=None, converter=None):
                         type: Text
                    '''
     e = Extractor.from_yaml_string(selector_yml)
-    if not headers: headers = { 'User-Agent' : ua.random }
-    r = requests.get(url, headers=headers)
+    r = requests.get(url, headers=headers or browser_headers(), timeout=30)
     r.raise_for_status()
     data = e.extract(r.text)
-    df = pd.DataFrame(data)
+    symbols = data.get('Symbol') or []
+    names = data.get('Name') or []
+    if len(symbols) != len(names):
+        raise ValueError(f'{len(symbols)} symbols but {len(names)} names on {url}')
+    df = pd.DataFrame({'Symbol': symbols, 'Name': names})
     if converter:
         df['Symbol'] = df['Symbol'].apply(converter)
     return df
 
+
 def get_constituents_from_wikipedia(url, headers=None, suffix=''):
-    if not headers: headers = { 'User-Agent' : 'Mozilla/5.0' }
-    r = requests.get(url, headers=headers)
+    r = requests.get(url, headers=headers or WIKIPEDIA_HEADERS, timeout=30)
     r.raise_for_status()
-    tables = pd.read_html(StringIO(r.text))
-    
+    tables = pd.read_html(io.StringIO(r.text))
+
     for t in tables:
-        cols = [c.lower() for c in t.columns]
-        sym_col = next((c for c in t.columns if c.lower() in ['ticker', 'symbol', 'code']), None)
-        name_col = next((c for c in t.columns if c.lower() in ['company', 'security', 'company name']), None)
-        
+        sym_col = next((c for c in t.columns if str(c).lower() in ['ticker', 'symbol', 'code']), None)
+        name_col = next((c for c in t.columns if str(c).lower() in ['company', 'security', 'company name', 'name']), None)
+
         if sym_col and name_col:
             df = t[[sym_col, name_col]].copy()
             df.columns = ['Symbol', 'Name']
+            df['Symbol'] = df['Symbol'].astype(str).str.strip()
             if suffix:
-                df['Symbol'] = df['Symbol'].astype(str) + suffix
+                df['Symbol'] = df['Symbol'].str.replace(re.escape(suffix) + '$', '', regex=True) + suffix
             return df
-    raise ValueError(f"Could not find table on {url}")
+    raise ValueError(f'Could not find table on {url}')
 
-# --- Index Logic ---
 
-def fetch_and_save(name, fetch_func, filename):
+def get_constituents_from_nasdaqomx(index_symbol, suffix, trade_date=None, lookback_days=7):
+    # Nasdaq's index site exports a weightings file per trading day; walk back
+    # over weekends and holidays until one exists.
+    def normalize_symbol(symbol):
+        return str(symbol).strip().upper().replace(' ', '-')
+
+    if trade_date is None:
+        trade_date = datetime.date.today()
+
+    last_exc = None
+    for i in range(lookback_days + 1):
+        date = trade_date - datetime.timedelta(days=i)
+        url = (
+            'https://indexes.nasdaqomx.com/Index/ExportWeightings/'
+            f'{index_symbol}?tradeDate={date:%Y-%m-%d}T00:00:00.000&timeOfDay=EOD'
+        )
+        try:
+            r = requests.get(url, headers=browser_headers(), timeout=30)
+            r.raise_for_status()
+            if not r.content:
+                raise ValueError('Empty response from Nasdaq OMX export')
+
+            df_raw = pd.read_excel(io.BytesIO(r.content), header=None)
+            header_row = None
+            for idx, row in df_raw.iterrows():
+                if 'Company Name' in row.values and 'Security Symbol' in row.values:
+                    header_row = int(idx)
+                    break
+            if header_row is None:
+                raise ValueError('Header row not found in Nasdaq OMX export')
+
+            df = pd.read_excel(io.BytesIO(r.content), header=header_row)
+            df = df[['Security Symbol', 'Company Name']].copy()
+            df.columns = ['Symbol', 'Name']
+            df['Symbol'] = [normalize_symbol(x) + suffix for x in df['Symbol'].tolist()]
+            if df.empty:
+                raise ValueError('Empty constituents file')
+            return df
+        except Exception as e:
+            last_exc = e
+
+    raise last_exc or RuntimeError('Failed to fetch Nasdaq OMX export')
+
+
+def get_constituents_from_ishares(url, symbol_converter=None):
+    # iShares fund holdings CSV: a few lines of fund details, then a table
+    # starting with a "Ticker" header row, then a disclaimer.
+    # This lists what the fund owns, which for a sampled fund can be a few
+    # stocks short of the index it tracks. Rows that are cash, futures,
+    # collateral, or equities without a normal ticker (CVRs, escrows,
+    # restricted lines) are dropped.
+    r = requests.get(url, headers=browser_headers(), timeout=60)
+    r.raise_for_status()
+    lines = r.content.decode('utf-8-sig').splitlines()
+    header = next(i for i, line in enumerate(lines) if line.startswith('Ticker,'))
+    df = pd.read_csv(io.StringIO('\n'.join(lines[header:])), dtype=str, on_bad_lines='skip')
+    df = df[df['Asset Class'] == 'Equity']
+    df = df[df['Ticker'].str.fullmatch(r'[A-Z]{1,5}( [A-Z])?', na=False)]
+    df = df[['Ticker', 'Name']].copy()
+    df.columns = ['Symbol', 'Name']
+    if symbol_converter:
+        df['Symbol'] = df['Symbol'].apply(symbol_converter)
+    return df.reset_index(drop=True)
+
+
+# --- Index-specific fetchers ---
+
+def get_constituents_nifty50():
+    # Official NIFTY indices list first, then the NSE archive copy.
+    urls = [
+        'https://niftyindices.com/IndexConstituent/ind_nifty50list.csv',
+        'https://archives.nseindia.com/content/indices/ind_nifty50list.csv',
+    ]
+    last_exc = None
+    for url in urls:
+        try:
+            r = requests.get(url, headers=browser_headers(), timeout=30)
+            r.raise_for_status()
+            df = pd.read_csv(io.StringIO(r.text), dtype=str)
+            df = df[['Symbol', 'Company Name']].copy()
+            df.columns = ['Symbol', 'Name']
+            df['Symbol'] = df['Symbol'].str.upper().str.replace(r'\.NS$', '', regex=True) + '.NS'
+            return df
+        except Exception as e:
+            last_exc = e
+    raise last_exc
+
+
+def get_constituents_russell2000():
+    # FTSE Russell no longer publishes free full membership lists (only
+    # reconstitution additions/deletions), so this uses the holdings of the
+    # iShares Russell 2000 ETF (IWM). IWM uses representative sampling and
+    # can be a few dozen of the smallest stocks short of the full index.
+    # Yahoo writes share classes with a dash: "MOG A" -> "MOG-A".
+    url = 'https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv'
+    return get_constituents_from_ishares(url, symbol_converter=lambda s: s.replace(' ', '-'))
+
+
+def get_constituents_topix():
+    # JPX publishes the TOPIX constituent weights each month (Japanese only,
+    # Shift-JIS). Codes may be alphanumeric (e.g. 130A); Yahoo uses <code>.T.
+    url = 'https://www.jpx.co.jp/automation/markets/indices/topix/files/topixweight_j.csv'
+    r = requests.get(url, headers=browser_headers(), timeout=60)
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.content.decode('shift_jis', errors='replace')), dtype=str)
+    df = df[['コード', '銘柄名']].dropna()
+    df.columns = ['Symbol', 'Name']
+    df = df[df['Symbol'].str.fullmatch(r'[0-9A-Z]{4}')]
+    df['Symbol'] = df['Symbol'] + '.T'
+    return df.reset_index(drop=True)
+
+
+def get_constituents_nikkei225():
+    # Nikkei's own constituent weight file (English names).
+    url = 'https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_stock_average_weight_en.csv'
+    r = requests.get(url, headers=browser_headers(), timeout=30)
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.content.decode('utf-8', errors='replace')), dtype=str)
+    df = df[['Code', 'Company Name']].dropna()
+    df.columns = ['Symbol', 'Name']
+    df = df[df['Symbol'].str.fullmatch(r'[0-9A-Z]{4}')]
+    df['Symbol'] = df['Symbol'] + '.T'
+    return df.reset_index(drop=True)
+
+
+# --- Index list ---
+# (code, name, fetch function, minimum rows expected).
+# A result with fewer rows than the minimum counts as a failed fetch, so a
+# broken page never overwrites good data with a short or empty list.
+
+def bloomberg(ticker, converter):
+    return lambda: get_constituents_from_bloomberg(f'https://www.bloomberg.com/quote/{ticker}:IND/members', converter=converter)
+
+
+def csindex(code):
+    return lambda: get_constituents_from_csindex(f'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/{code}cons.xls')
+
+
+def slickcharts(page):
+    return lambda: get_constituents_from_slickcharts(f'https://www.slickcharts.com/{page}')
+
+
+def wikipedia(page, suffix=''):
+    return lambda: get_constituents_from_wikipedia(f'https://en.wikipedia.org/wiki/{page}', suffix=suffix)
+
+
+def nasdaqomx(symbol, suffix):
+    return lambda: get_constituents_from_nasdaqomx(symbol, suffix)
+
+
+INDICES = [
+    # Bloomberg (spaced out below to avoid being rate limited)
+    ('dax', 'DAX', bloomberg('DAX', lambda s: s.replace(':GR', '.DE')), 40),
+    ('hsi', 'Hang Seng Index', bloomberg('HSI', lambda s: s.rjust(7, '0').replace(':', '.')), 50),
+    ('ftse100', 'FTSE 100', bloomberg('UKX', lambda s: s.replace(':LN', '.L')), 95),
+
+    # China
+    ('csi300', 'CSI 300', csindex('000300'), 290),
+    ('csi500', 'CSI 500', csindex('000500'), 490),
+    ('csi1000', 'CSI 1000', csindex('000852'), 990),
+    ('sse', 'SSE', csindex('000001'), 1000),
+    ('szse', 'SZSE', lambda: get_constituents_from_csindex('https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xls&CATALOGID=1747_zs&ZSDM=399001'), 400),
+
+    # US
+    ('nasdaq100', 'NASDAQ 100', slickcharts('nasdaq100'), 100),
+    ('sp500', 'S&P 500', slickcharts('sp500'), 500),
+    ('dowjones', 'Dow Jones', slickcharts('dowjones'), 30),
+    ('russell2000', 'Russell 2000', get_constituents_russell2000, 1800),
+
+    # Europe
+    ('eurostoxx50', 'EURO STOXX 50', wikipedia('EURO_STOXX_50'), 50),
+    ('ibex35', 'IBEX 35', wikipedia('IBEX_35'), 35),
+    ('ftsemib', 'FTSE MIB', wikipedia('FTSE_MIB'), 40),
+    ('omxs30', 'OMXS30', nasdaqomx('OMXS30', '.ST'), 30),
+
+    # Asia-Pacific
+    ('nikkei225', 'Nikkei 225', get_constituents_nikkei225, 225),
+    ('topix', 'TOPIX', get_constituents_topix, 1500),
+    ('nifty50', 'NIFTY 50', get_constituents_nifty50, 50),
+    ('asx200', 'S&P/ASX 200', wikipedia('S%26P/ASX_200', suffix='.AX'), 195),
+
+    # Nasdaq country indices
+    ('nqglci', 'NASDAQ Global Large Cap Index', nasdaqomx('NQGLCI', ''), 100),
+    ('nqbr', 'NASDAQ Brazil Index', nasdaqomx('NQBR', '.SA'), 20),
+    ('nqbrlc', 'NASDAQ Brazil Large Cap Index', nasdaqomx('NQBRLC', '.SA'), 20),
+    ('nqca', 'NASDAQ Canada Index', nasdaqomx('NQCA', '.TO'), 20),
+    ('nqcalc', 'NASDAQ Canada Large Cap Index', nasdaqomx('NQCALC', '.TO'), 20),
+    ('nqmx', 'NASDAQ Mexico Index', nasdaqomx('NQMX', '.MX'), 10),
+    ('nqmxlc', 'NASDAQ Mexico Large Cap Index', nasdaqomx('NQMXLC', '.MX'), 10),
+]
+
+BLOOMBERG_CODES = {'dax', 'hsi', 'ftse100'}
+
+
+def fetch_and_save(code, name, fetch_func, min_rows):
     print(f'Fetching the constituents of {name}...')
     for i in range(n_retries):
         try:
             df = fetch_func()
-            df.to_csv(f'docs/{filename}.csv', index=False)
-            df.to_json(f'docs/{filename}.json', orient='records')
+            df = df.dropna().drop_duplicates(subset='Symbol')
+            if len(df) < min_rows:
+                raise ValueError(f'only {len(df)} constituents, expected at least {min_rows}')
+            df.to_csv(f'docs/constituents-{code}.csv', index=False)
+            df.to_json(f'docs/constituents-{code}.json', orient='records')
+            print(f'  {len(df)} constituents')
             return True
         except Exception as e:
-            print(f'Attempt {i+1} failed: {e}')
+            print(f'  Attempt {i+1} failed: {e}')
             if i < n_retries - 1:
                 time.sleep(random.paretovariate(2) * 5)
+    print(f'Failed to fetch the constituents of {name}.')
     return False
 
+
 if __name__ == '__main__':
+    # Optionally fetch only some indices: ./get-constituents.py topix nikkei225
+    only = set(sys.argv[1:])
     status = 0
-    
-    # Bloomberg Indices
-    indices_bloomberg = [
-        ('DAX', lambda: get_constituents_from_bloomberg('https://www.bloomberg.com/quote/DAX:IND/members', converter=lambda s: s.replace(':GR', '.DE')), 'constituents-dax'),
-        ('Hang Seng Index', lambda: get_constituents_from_bloomberg('https://www.bloomberg.com/quote/HSI:IND/members', converter=lambda s: s.rjust(7, '0').replace(':', '.')), 'constituents-hsi'),
-        ('FTSE 100', lambda: get_constituents_from_bloomberg('https://www.bloomberg.com/quote/UKX:IND/members', converter=lambda s: s.replace(':LN', '.L')), 'constituents-ftse100'),
-    ]
-
-    for name, func, file in indices_bloomberg:
-        if not fetch_and_save(name, func, file): status = 1
-        time.sleep(random.paretovariate(2) * 5)
-
-    # CSIndex / SZSE
-    indices_china = [
-        ('CSI 300', lambda: get_constituents_from_csindex('https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls'), 'constituents-csi300'),
-        ('CSI 500', lambda: get_constituents_from_csindex('https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000500cons.xls'), 'constituents-csi500'),
-        ('CSI 1000', lambda: get_constituents_from_csindex('https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000852cons.xls'), 'constituents-csi1000'),
-        ('SSE', lambda: get_constituents_from_csindex('https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000001cons.xls'), 'constituents-sse'),
-        ('SZSE', lambda: get_constituents_from_csindex('https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xls&CATALOGID=1747_zs&ZSDM=399001'), 'constituents-szse'),
-    ]
-
-    for name, func, file in indices_china:
-        if not fetch_and_save(name, func, file): status = 1
-
-    # Slickcharts
-    indices_slick = [
-        ('NASDAQ 100', lambda: get_constituents_from_slickcharts('https://www.slickcharts.com/nasdaq100'), 'constituents-nasdaq100'),
-        ('S&P 500', lambda: get_constituents_from_slickcharts('https://www.slickcharts.com/sp500'), 'constituents-sp500'),
-        ('Dow Jones', lambda: get_constituents_from_slickcharts('https://www.slickcharts.com/dowjones'), 'constituents-dowjones'),
-    ]
-
-    for name, func, file in indices_slick:
-        if not fetch_and_save(name, func, file): status = 1
-
-    # Wikipedia
-    indices_wiki = [
-        ('IBEX 35', lambda: get_constituents_from_wikipedia('https://en.wikipedia.org/wiki/IBEX_35'), 'constituents-ibex35'),
-        ('FTSE MIB', lambda: get_constituents_from_wikipedia('https://en.wikipedia.org/wiki/FTSE_MIB'), 'constituents-ftsemib'),
-        ('NIFTY 50', lambda: get_constituents_from_wikipedia('https://en.wikipedia.org/wiki/NIFTY_50', suffix='.NS'), 'constituents-nifty50'),
-        ('S&P/ASX 200', lambda: get_constituents_from_wikipedia('https://en.wikipedia.org/wiki/S%26P/ASX_200', suffix='.AX'), 'constituents-asx200'),
-    ]
-
-    for name, func, file in indices_wiki:
-        if not fetch_and_save(name, func, file): status = 1
+    for code, name, func, min_rows in INDICES:
+        if only and code not in only:
+            continue
+        if not fetch_and_save(code, name, func, min_rows):
+            status = 1
+        if code in BLOOMBERG_CODES:
+            time.sleep(random.paretovariate(2) * 5)
 
     print('Done.')
     sys.exit(status)

@@ -1,0 +1,504 @@
+Symbol,Name
+NVDA,Nvidia
+AAPL,Apple Inc.
+MSFT,Microsoft
+AMZN,Amazon
+AVGO,Broadcom
+GOOGL,Alphabet Inc. (Class A)
+GOOG,Alphabet Inc. (Class C)
+META,Meta Platforms
+TSLA,"Tesla, Inc."
+BRK.B,Berkshire Hathaway
+WMT,Walmart
+LLY,Lilly (Eli)
+JPM,JPMorgan Chase
+V,Visa Inc.
+ORCL,Oracle Corporation
+MA,Mastercard
+JNJ,Johnson & Johnson
+XOM,ExxonMobil
+PLTR,Palantir Technologies
+NFLX,Netflix
+BAC,Bank of America
+ABBV,AbbVie
+COST,Costco
+AMD,Advanced Micro Devices
+HD,Home Depot (The)
+PG,Procter & Gamble
+CSCO,Cisco
+GE,GE Aerospace
+UNH,UnitedHealth Group
+CVX,Chevron Corporation
+KO,Coca-Cola Company (The)
+MU,Micron Technology
+CAT,Caterpillar Inc.
+WFC,Wells Fargo
+IBM,IBM
+MS,Morgan Stanley
+GS,Goldman Sachs
+AXP,American Express
+CRM,Salesforce
+MRK,Merck & Co.
+APP,AppLovin Corporation
+RTX,RTX Corporation
+PM,Philip Morris International
+MCD,McDonald's
+TMUS,T-Mobile US
+AMAT,Applied Materials
+ABT,Abbott Laboratories
+TMO,Thermo Fisher Scientific
+LRCX,Lam Research
+PEP,PepsiCo
+C,Citigroup
+DIS,Walt Disney Company (The)
+ISRG,Intuitive Surgical
+QCOM,Qualcomm
+GEV,GE Vernova
+INTC,Intel
+LIN,Linde plc
+INTU,Intuit
+NOW,ServiceNow
+UBER,Uber
+T,AT&T
+TJX,TJX Companies
+SCHW,Charles Schwab Corporation
+AMGN,Amgen
+BLK,BlackRock
+APH,Amphenol
+BKNG,Booking Holdings
+VZ,Verizon
+NEE,NextEra Energy
+ANET,Arista Networks
+ACN,Accenture
+TXN,Texas Instruments
+KLAC,KLA Corporation
+DHR,Danaher Corporation
+GILD,Gilead Sciences
+BA,Boeing
+COF,Capital One
+SPGI,S&P Global
+ADBE,Adobe Inc.
+PFE,Pfizer
+UNP,Union Pacific Corporation
+ADI,Analog Devices
+LOW,Lowe's
+ETN,Eaton Corporation
+BSX,Boston Scientific
+SYK,Stryker Corporation
+PGR,Progressive Corporation
+PANW,Palo Alto Networks
+CRWD,CrowdStrike
+DE,Deere & Company
+MDT,Medtronic
+KKR,KKR
+WELL,Welltower
+HON,Honeywell
+CB,Chubb Limited
+PLD,Prologis
+BX,Blackstone Inc.
+COP,ConocoPhillips
+CEG,Constellation Energy
+PH,Parker Hannifin
+VRTX,Vertex Pharmaceuticals
+HOOD,"Robinhood Markets, Inc."
+LMT,Lockheed Martin
+HCA,HCA Healthcare
+NEM,Newmont
+ADP,Automatic Data Processing
+BMY,Bristol Myers Squibb
+CVS,CVS Health
+CMCSA,Comcast
+NKE,"Nike, Inc."
+MCK,McKesson Corporation
+MO,Altria
+CME,CME Group
+DASH,DoorDash
+SBUX,Starbucks
+DELL,Dell Technologies
+SO,Southern Company
+ICE,Intercontinental Exchange
+GD,General Dynamics
+CDNS,Cadence Design Systems
+SNPS,Synopsys
+MMC,Marsh McLennan
+MMM,3M
+TT,Trane Technologies
+DUK,Duke Energy
+APO,Apollo Global Management
+MCO,Moody's Corporation
+UPS,United Parcel Service
+AMT,American Tower
+WM,Waste Management
+USB,U.S. Bancorp
+BK,BNY Mellon
+GLW,Corning Inc.
+PNC,PNC Financial Services
+SHW,Sherwin-Williams
+NOC,Northrop Grumman
+ORLY,O'Reilly Auto Parts
+HWM,Howmet Aerospace
+MAR,Marriott International
+ELV,Elevance Health
+EMR,Emerson Electric
+REGN,Regeneron Pharmaceuticals
+ABNB,Airbnb
+RCL,Royal Caribbean Group
+CTAS,Cintas
+GM,General Motors
+AON,Aon
+WMB,Williams Companies
+ITW,Illinois Tool Works
+WBD,Warner Bros. Discovery
+EQIX,Equinix
+TDG,TransDigm Group
+ECL,Ecolab
+COIN,Coinbase Global
+CMI,Cummins
+TEL,TE Connectivity
+CI,Cigna
+JCI,Johnson Controls
+MNST,Monster Beverage
+PWR,Quanta Services
+CSX,CSX Corporation
+MDLZ,Mondelez International
+FCX,Freeport-McMoRan
+FDX,FedEx
+STX,Seagate Technology
+COR,Cencora
+RSG,Republic Services
+NSC,Norfolk Southern Railway
+WDC,Western Digital
+HLT,Hilton Worldwide
+ADSK,Autodesk
+AJG,Arthur J. Gallagher & Co.
+TFC,Truist Financial
+TRV,Travelers Companies (The)
+CL,Colgate-Palmolive
+MSI,Motorola Solutions
+FTNT,Fortinet
+AEP,American Electric Power
+SLB,Schlumberger
+KMI,Kinder Morgan
+ROST,Ross Stores
+EOG,EOG Resources
+PCAR,Paccar
+VST,Vistra Corp.
+SPG,Simon Property Group
+NXPI,NXP Semiconductors
+WDAY,"Workday, Inc."
+PSX,Phillips 66
+PYPL,PayPal
+SRE,Sempra
+AZO,AutoZone
+BDX,Becton Dickinson
+AFL,Aflac
+MPC,Marathon Petroleum
+IDXX,Idexx Laboratories
+DLR,Digital Realty
+LHX,L3Harris
+F,Ford Motor Company
+ALL,Allstate
+APD,Air Products
+MET,MetLife
+NDAQ,"Nasdaq, Inc."
+URI,United Rentals
+DDOG,Datadog
+O,Realty Income
+VLO,Valero Energy
+ZTS,Zoetis
+EA,Electronic Arts
+D,Dominion Energy
+GWW,W. W. Grainger
+EW,Edwards Lifesciences
+FAST,Fastenal
+PSA,Public Storage
+ROP,Roper Technologies
+CBRE,CBRE Group
+MPWR,Monolithic Power Systems
+AME,Ametek
+BKR,Baker Hughes
+CAH,Cardinal Health
+ROK,Rockwell Automation
+OKE,ONEOK
+AMP,Ameriprise Financial
+CMG,Chipotle Mexican Grill
+DAL,Delta Air Lines
+AXON,Axon Enterprise
+CARR,Carrier Global
+FANG,Diamondback Energy
+TTWO,Take-Two Interactive
+DHI,D. R. Horton
+LVS,Las Vegas Sands
+AIG,American International Group
+CTVA,Corteva
+XEL,Xcel Energy
+TGT,Target Corporation
+EXC,Exelon
+FICO,Fair Isaac
+ETR,Entergy
+PAYX,Paychex
+YUM,Yum! Brands
+PRU,Prudential Financial
+MSCI,MSCI
+OXY,Occidental Petroleum
+A,Agilent Technologies
+CTSH,Cognizant
+KDP,Keurig Dr Pepper
+CCI,Crown Castle
+GRMN,Garmin
+KR,Kroger
+TRGP,Targa Resources
+VMC,Vulcan Materials Company
+PEG,Public Service Enterprise Group
+GEHC,GE HealthCare
+XYZ,"Block, Inc."
+IQV,IQVIA
+NUE,Nucor
+EBAY,eBay
+EL,Estée Lauder Companies (The)
+MLM,Martin Marietta Materials
+HIG,Hartford (The)
+WAB,Wabtec
+CPRT,Copart
+MCHP,Microchip Technology
+HSY,Hershey Company (The)
+RMD,ResMed
+KEYS,Keysight Technologies
+FISV,"Fiserv, Inc."
+CCL,Carnival
+VTR,Ventas
+STT,State Street Corporation
+SNDK,Sandisk Corporation
+EQT,EQT Corporation
+SYY,Sysco
+UAL,United Airlines Holdings
+FIS,Fidelity National Information Services
+EXPE,Expedia Group
+ED,Consolidated Edison
+KMB,Kimberly-Clark
+XYL,Xylem Inc.
+ACGL,Arch Capital Group
+OTIS,Otis Worldwide
+WEC,WEC Energy Group
+ODFL,Old Dominion
+KVUE,Kenvue
+IR,Ingersoll Rand
+LYV,Live Nation Entertainment
+NRG,NRG Energy
+PCG,PG&E Corporation
+HPE,Hewlett Packard Enterprise
+TER,Teradyne
+FITB,Fifth Third Bancorp
+RJF,Raymond James Financial
+HUM,Humana
+MTB,M&T Bank
+WTW,Willis Towers Watson
+SYF,Synchrony Financial
+VRSK,Verisk Analytics
+VICI,Vici Properties
+IBKR,Interactive Brokers Group
+LEN,Lennar
+FSLR,First Solar
+MTD,Mettler Toledo
+K,Kellanova
+DG,Dollar General
+KHC,Kraft Heinz
+EME,"EMCOR Group, Inc."
+CSGP,CoStar Group
+ROL,"Rollins, Inc."
+ADM,Archer Daniels Midland
+HBAN,Huntington Bancshares
+EXR,Extra Space Storage
+CHTR,Charter Communications
+TSCO,Tractor Supply
+DOV,Dover Corporation
+EXE,Expand Energy
+BRO,Brown & Brown
+DTE,DTE Energy
+ATO,Atmos Energy
+DXCM,Dexcom
+EFX,Equifax
+BR,Broadridge Financial Solutions
+WRB,W. R. Berkley Corporation
+ULTA,Ulta Beauty
+NTRS,Northern Trust
+AEE,Ameren
+CBOE,Cboe Global Markets
+DLTR,Dollar Tree
+STZ,Constellation Brands
+IRM,Iron Mountain
+FE,FirstEnergy
+CINF,Cincinnati Financial
+TPR,"Tapestry, Inc."
+OMC,Omnicom Group
+AWK,American Water Works
+BIIB,Biogen
+ES,Eversource Energy
+STLD,Steel Dynamics
+JBL,Jabil
+CFG,Citizens Financial Group
+AVB,AvalonBay Communities
+PHM,PulteGroup
+GIS,General Mills
+PPL,PPL Corporation
+STE,Steris
+HAL,Halliburton
+HUBB,Hubbell Incorporated
+RF,Regions Financial Corporation
+TDY,Teledyne Technologies
+VLTO,Veralto
+LULU,Lululemon Athletica
+CNP,CenterPoint Energy
+LDOS,Leidos
+HPQ,HP Inc.
+DVN,Devon Energy
+NTAP,NetApp
+WAT,Waters Corporation
+EQR,Equity Residential
+PPG,PPG Industries
+TROW,T. Rowe Price
+WSM,Williams-Sonoma
+VRSN,Verisign
+KEY,KeyCorp
+ON,ON Semiconductor
+RL,Ralph Lauren Corporation
+EIX,Edison International
+CPAY,Corpay
+LH,LabCorp
+L,Loews Corporation
+PTC,PTC Inc.
+DRI,Darden Restaurants
+CMS,CMS Energy
+LUV,Southwest Airlines
+TSN,Tyson Foods
+PODD,Insulet Corporation
+IP,International Paper
+SBAC,SBA Communications
+EXPD,Expeditors International
+NVR,"NVR, Inc."
+TPL,Texas Pacific Land Corporation
+SMCI,Supermicro
+DGX,Quest Diagnostics
+CTRA,Coterra
+PFG,Principal Financial Group
+CHD,Church & Dwight
+CNC,Centene Corporation
+TRMB,Trimble Inc.
+SW,Smurfit WestRock
+WST,West Pharmaceutical Services
+NI,NiSource
+GPN,Global Payments
+TYL,Tyler Technologies
+CDW,CDW
+AMCR,Amcor
+JBHT,J.B. Hunt
+INCY,Incyte
+CHRW,C.H. Robinson
+GPC,Genuine Parts Company
+PKG,Packaging Corporation of America
+ZBH,Zimmer Biomet
+SNA,Snap-on
+BG,Bunge Global
+LII,Lennox International
+TTD,"The Trade Desk, Inc."
+Q,Qnity Electronics
+MKC,McCormick & Company
+FTV,Fortive
+DOW,Dow Inc.
+APTV,Aptiv
+PNR,Pentair
+DD,DuPont
+GEN,Gen Digital
+GDDY,GoDaddy
+EVRG,Evergy
+IT,Gartner
+WY,Weyerhaeuser
+LNT,Alliant Energy
+HOLX,Hologic
+ESS,Essex Property Trust
+INVH,Invitation Homes
+J,Jacobs Solutions
+IFF,International Flavors & Fragrances
+TKO,TKO Group Holdings
+COO,Cooper Companies (The)
+ALB,Albemarle Corporation
+BBY,Best Buy
+PSKY,Paramount Skydance Corp
+MAA,Mid-America Apartment Communities
+TXT,Textron
+FFIV,"F5, Inc."
+FOXA,Fox Corporation (Class A)
+FOX,Fox Corporation (Class B)
+DECK,Deckers Brands
+ERIE,Erie Indemnity
+LYB,LyondellBasell
+DPZ,Domino's
+SOLV,Solventum
+ALLE,Allegion
+BF.B,Brown–Forman
+AVY,Avery Dennison
+UHS,Universal Health Services
+ZBRA,Zebra Technologies
+EG,Everest Group
+KIM,Kimco Realty
+JKHY,Jack Henry & Associates
+IEX,IDEX Corporation
+VTRS,Viatris
+MAS,Masco
+BALL,Ball Corporation
+HRL,Hormel Foods
+NDSN,Nordson Corporation
+HII,Huntington Ingalls Industries
+WYNN,Wynn Resorts
+CLX,Clorox
+REG,Regency Centers
+HST,Host Hotels & Resorts
+IVZ,Invesco
+AKAM,Akamai Technologies
+CF,CF Industries
+BEN,Franklin Resources
+BLDR,Builders FirstSource
+SWK,Stanley Black & Decker
+HAS,Hasbro
+RVTY,Revvity
+UDR,"UDR, Inc."
+ALGN,Align Technology
+EPAM,EPAM Systems
+DOC,Healthpeak Properties
+MRNA,Moderna
+AIZ,Assurant
+BXP,"BXP, Inc."
+CPT,Camden Property Trust
+GL,Globe Life
+DAY,Dayforce
+SJM,J.M. Smucker Company (The)
+FDS,FactSet
+PNW,Pinnacle West
+SWKS,Skyworks Solutions
+MGM,MGM Resorts
+AES,AES Corporation
+BAX,Baxter International
+NWSA,News Corp (Class A)
+GNRC,Generac
+AOS,A. O. Smith
+TECH,Bio-Techne
+NCLH,Norwegian Cruise Line Holdings
+CRL,Charles River Laboratories
+TAP,Molson Coors Beverage Company
+APA,APA Corporation
+PAYC,Paycom
+POOL,Pool Corporation
+HSIC,Henry Schein
+MOH,Molina Healthcare
+CPB,Campbell Soup Company
+DVA,DaVita
+FRT,Federal Realty Investment Trust
+CAG,Conagra Brands
+LW,Lamb Weston
+MOS,Mosaic Company (The)
+SOLS,Solstice Advanced Materials Inc.
+ARE,Alexandria Real Estate Equities
+LKQ,LKQ Corporation
+MTCH,Match Group
+MHK,Mohawk Industries
+NWS,News Corp (Class B)

@@ -3,6 +3,7 @@ A2A.MI,A2A
 AMP.MI,Amplifon
 AVIO.MI,Avio
 AZM.MI,Azimut
+BGN.MI,Banca Generali
 BMED.MI,Banca Mediolanum
 BMPS.MI,Banca Monte dei Paschi di Siena
 BAMI.MI,Banco BPM
@@ -10,7 +11,6 @@ BPE.MI,BPER Banca
 BC.MI,Brunello Cucinelli
 BZU.MI,Buzzi
 CPR.MI,Campari
-DIA.MI,Diasorin
 ENEL.MI,Enel
 ENI.MI,Eni
 RACE.MI,Ferrari
@@ -21,19 +21,19 @@ HER.MI,Hera
 ISP.MI,Intesa Sanpaolo
 INW.MI,INWIT
 IG.MI,Italgas
-IVG.MI,Iveco
 LDO.MI,Leonardo
 LTMC.MI,Lottomatica Group
 MB.MI,Mediobanca
 MONC.MI,Moncler
 NEXI.MI,Nexi
+PIRC.MI,Pirelli & C.
 PST.MI,Poste italiane
 PRY.MI,Prysmian
-REC.MI,Recordati
 SPM.MI,Saipem
 SRG.MI,Snam
 STLAM.MI,Stellantis
 STMMI.MI,STMicroelectronics
+TPRO.MI,Technoprobe
 TIT.MI,Telecom Italia
 TEN.MI,Tenaris
 TRN.MI,Terna
