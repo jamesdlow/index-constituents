@@ -180,7 +180,7 @@ def get_constituents_from_nasdaqomx(index_symbol, suffix, trade_date=None, lookb
     raise last_exc or RuntimeError('Failed to fetch Nasdaq OMX export')
 
 
-def get_constituents_from_ishares(url, symbol_converter=None):
+def get_constituents_from_ishares(url, symbol_converter=None, ticker_pattern=r'[A-Z]{1,5}( [A-Z])?'):
     # iShares fund holdings CSV: a few lines of fund details, then a table
     # starting with a "Ticker" header row, then a disclaimer.
     # This lists what the fund owns, which for a sampled fund can be a few
@@ -193,7 +193,7 @@ def get_constituents_from_ishares(url, symbol_converter=None):
     header = next(i for i, line in enumerate(lines) if line.startswith('Ticker,'))
     df = pd.read_csv(io.StringIO('\n'.join(lines[header:])), dtype=str, on_bad_lines='skip')
     df = df[df['Asset Class'] == 'Equity']
-    df = df[df['Ticker'].str.fullmatch(r'[A-Z]{1,5}( [A-Z])?', na=False)]
+    df = df[df['Ticker'].str.fullmatch(ticker_pattern, na=False)]
     df = df[['Ticker', 'Name']].copy()
     df.columns = ['Symbol', 'Name']
     if symbol_converter:
@@ -232,6 +232,15 @@ def get_constituents_russell2000():
     # Yahoo writes share classes with a dash: "MOG A" -> "MOG-A".
     url = 'https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv'
     return get_constituents_from_ishares(url, symbol_converter=lambda s: s.replace(' ', '-'))
+
+
+def get_constituents_asx200():
+    # Holdings of the iShares Core S&P/ASX 200 ETF (IOZ), which holds the
+    # whole index (S&P licenses the official list). ASX codes can contain
+    # digits (S32, A2M, 360); Yahoo uses <code>.AX.
+    url = ('https://www.blackrock.com/au/products/251852/ishares-core-s-p-asx-200-etf/'
+           '1478358644060.ajax?fileType=csv&fileName=IOZ_holdings&dataType=fund')
+    return get_constituents_from_ishares(url, symbol_converter=lambda s: s + '.AX', ticker_pattern=r'[A-Z0-9]{3,5}')
 
 
 def get_constituents_topix():
@@ -330,7 +339,7 @@ INDICES = [
     ('nikkei225', 'Nikkei 225', get_constituents_nikkei225, 225),
     ('topix', 'TOPIX', get_constituents_topix, 1500),
     ('nifty50', 'NIFTY 50', get_constituents_nifty50, 50),
-    ('asx200', 'S&P/ASX 200', wikipedia('S%26P/ASX_200', suffix='.AX'), 195),
+    ('asx200', 'S&P/ASX 200', get_constituents_asx200, 195),
 
     # Nasdaq country indices
     ('nqglci', 'NASDAQ Global Large Cap Index', nasdaqomx('NQGLCI', ''), 100),
