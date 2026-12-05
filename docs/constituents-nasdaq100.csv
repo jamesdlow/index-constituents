@@ -1,7 +1,7 @@
 Symbol,Name
 AAPL,Apple Inc.
-MSFT,Microsoft Corp
 NVDA,Nvidia Corp
+MSFT,Microsoft Corp
 AMZN,Amazon.Com Inc
 GOOGL,Alphabet Inc. Class A Common Stock
 SPCX,Space Exploration Technologies Corp. Class A Common Stock
@@ -50,16 +50,16 @@ ABNB,"Airbnb, Inc. Class A Common Stock"
 REGN,Regeneron Pharmaceuticals Inc
 MRNA,"Moderna, Inc. Common Stock"
 CSX,CSX Corporation
-CTAS,Cintas Corp
 MNST,Monster Beverage Corporation
-CMCSA,Comcast Corp
+CTAS,Cintas Corp
 CEG,Constellation Energy Corporation Common Stock
+CMCSA,Comcast Corp
 ADBE,Adobe Inc.
 MDLZ,"Mondelez International, Inc. Class A"
 CDNS,Cadence Design Systems
 SNPS,Synopsys Inc
-DASH,"DoorDash, Inc. Class A Common Stock"
 MELI,"Mercado Libre, Inc"
+DASH,"DoorDash, Inc. Class A Common Stock"
 HON,"Honeywell International, Inc."
 ORLY,"O'Reilly Automotive, Inc."
 INTU,Intuit Inc
@@ -75,14 +75,14 @@ CCEP,Coca-Cola Europacific Partners plc Ordinary Shares
 XEL,"Xcel Energy, Inc."
 LITE,Lumentum Holdings Inc. Common Stock
 HONA,Honeywell Aerospace Inc. Common Stock
-KDP,Keurig Dr Pepper Inc.
-ADSK,Autodesk Inc
 FANG,"Diamondback Energy, Inc."
-TRI,Thomson Reuters Corporation Common Shares
+ADSK,Autodesk Inc
+KDP,Keurig Dr Pepper Inc.
 ROP,"Roper Technologies, Inc. Common Stock"
 BKR,Baker Hughes Company
-EXC,Exelon Corporation
+TRI,Thomson Reuters Corporation Common Shares
 PYPL,"PayPal Holdings, Inc. Common Stock"
+EXC,Exelon Corporation
 FER,Ferrovial N.V. Ordinary Shares
 TTWO,Take-Two Interactive Software Inc
 PAYX,Paychex Inc
@@ -97,6 +97,6 @@ AXON,"Axon Enterprise, Inc. Common Stock"
 NBIS,Nebius Group N.V. Class A Ordinary Shares
 MSTR,Strategy Inc Common Stock Class A
 DXCM,"DexCom, Inc."
-CPRT,Copart Inc
 CRWV,"CoreWeave, Inc. Class A Common Stock"
+CPRT,Copart Inc
 ALNY,"Alnylam Pharmaceuticals, Inc."
