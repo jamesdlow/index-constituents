@@ -72,7 +72,7 @@
     "count": 500
   },
   "nasdaq100": {
-    "last_changed": "2026-12-05",
+    "last_changed": "2026-12-01",
     "name": "NASDAQ 100",
     "last_attempt": "2026-12-05T02:23:35Z",
     "ok": true,
@@ -81,7 +81,7 @@
     "count": 101
   },
   "sp500": {
-    "last_changed": "2026-12-05",
+    "last_changed": "2026-12-04",
     "name": "S&P 500",
     "last_attempt": "2026-12-05T02:23:35Z",
     "ok": true,
@@ -90,7 +90,7 @@
     "count": 502
   },
   "dowjones": {
-    "last_changed": "2026-12-04",
+    "last_changed": "2026-12-01",
     "name": "Dow Jones",
     "last_attempt": "2026-12-05T02:23:35Z",
     "ok": true,

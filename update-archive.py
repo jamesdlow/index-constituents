@@ -41,9 +41,12 @@ MONTHLY = re.compile(r'^docs/(\d{4})/(\d{2})/constituents-([a-z0-9]+)\.csv$')
 
 
 def read_csv_bytes(path):
-    # Compare contents regardless of line endings.
+    # Contents for comparison: ignores line endings and row order. Some
+    # sources (Slickcharts) list members by weight, so the order shifts daily
+    # while the members stay the same.
     with open(path, 'rb') as f:
-        return f.read().replace(b'\r\n', b'\n').rstrip(b'\n')
+        lines = f.read().replace(b'\r\n', b'\n').rstrip(b'\n').split(b'\n')
+    return b'\n'.join(lines[:1] + sorted(lines[1:]))
 
 
 def current_codes():
