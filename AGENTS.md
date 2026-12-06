@@ -23,6 +23,7 @@ Key points from `.github/copilot-instructions.md`:
 - `supported-indices.csv`: source of truth for supported indices (code/name/start/source/source URL).
 - `gen-supported-indices-md.py`: builds the README table from `supported-indices.csv` and `docs/updated.json`; `--write` replaces it in README.md between the `supported-indices` markers.
 - `gen-index-html.py`: regenerates `docs/index.html` from `supported-indices.csv`.
+- `isin-tickers.csv`: ISIN -> Yahoo symbol map for sources that list only ISINs (Xtrackers, used for DAX). New ISINs are looked up on OpenFIGI and appended automatically; check rows with Via=OpenFIGI.
 - `docs/`: GitHub Pages site and generated data (current + dated snapshots).
 - `update-daily.sh`: wrapper that runs `get-constituents.py` (which records fetch status in `docs/updated.json`) then `update-archive.py`.
 - `update-archive.py`: copies only the lists that changed into `docs/YYYY/MM/DD/` and indexes them in `docs/snapshots.json`; `--rebuild` rescans the archive.

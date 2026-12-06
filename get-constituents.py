@@ -28,6 +28,14 @@ n_retries = 5
 # Wikipedia asks automated clients to identify themselves.
 WIKIPEDIA_HEADERS = {'User-Agent': 'index-constituents/1.0 (https://github.com/jamesdlow/index-constituents)'}
 
+# Mapping from ISIN to Yahoo symbol for sources that give only ISINs
+# (Xtrackers). New ISINs are looked up on OpenFIGI and appended.
+ISIN_TICKERS_FILE = 'isin-tickers.csv'
+
+# Notes a fetcher wants recorded in docs/updated.json for its index, e.g. a
+# ticker that was looked up automatically and is worth checking.
+NOTES = {}
+
 
 def browser_headers():
     return {'User-Agent': ua.random}
@@ -243,6 +251,62 @@ def get_constituents_asx200():
     return get_constituents_from_ishares(url, symbol_converter=lambda s: s + '.AX', ticker_pattern=r'[A-Z0-9]{3,5}')
 
 
+def lookup_isin_openfigi(isin, exch_code):
+    # OpenFIGI (free, no key needed for small batches) maps an ISIN to the
+    # exchange ticker, e.g. DE0006070006 on Xetra (GY) -> HOT.
+    r = requests.post('https://api.openfigi.com/v3/mapping',
+                      json=[{'idType': 'ID_ISIN', 'idValue': isin, 'exchCode': exch_code}],
+                      headers={'Content-Type': 'application/json'}, timeout=30)
+    r.raise_for_status()
+    data = r.json()[0].get('data') or []
+    return (data[0].get('ticker'), data[0].get('name')) if data else (None, None)
+
+
+def get_constituents_from_xtrackers(fund_isin, exch_code, suffix, code):
+    # Xtrackers (DWS) holdings export for a fund that fully replicates its
+    # index. It lists ISINs, not tickers: known ISINs map through
+    # isin-tickers.csv, unknown ones are looked up on OpenFIGI, saved to the
+    # file and noted in updated.json. An ISIN that cannot be mapped fails the
+    # fetch, so the previous list stays published.
+    url = f'https://etf.dws.com/etfdata/export/DEU/DEU/excel/product/constituent/{fund_isin}/'
+    r = requests.get(url, headers=browser_headers(), timeout=30)
+    r.raise_for_status()
+    raw = pd.read_excel(io.BytesIO(r.content), header=None, dtype=str)
+    header = next(i for i in range(len(raw)) if 'ISIN' in raw.iloc[i].astype(str).values)
+    df = raw.iloc[header + 1:].copy()
+    df.columns = raw.iloc[header].astype(str).values
+    # Shares only, with a real ISIN and a name: drops cash, futures and
+    # unnamed money-market lines.
+    df = df[df['Type of Security'].isin(['Aktien', 'Equity'])
+            & df['ISIN'].str.fullmatch(r'[A-Z]{2}[A-Z0-9]{9}[0-9]', na=False)
+            & (df['Name'].str.strip() != '-')]
+
+    tickers = pd.read_csv(ISIN_TICKERS_FILE, dtype=str)
+    known = dict(zip(tickers['ISIN'], zip(tickers['Symbol'], tickers['Name'])))
+    NOTES[code] = []
+    rows, added = [], []
+    for isin, fund_name in zip(df['ISIN'], df['Name']):
+        if isin not in known:
+            ticker, figi_name = lookup_isin_openfigi(isin, exch_code)
+            if not ticker:
+                raise ValueError(f'no ticker for {isin} ({fund_name}); add it to {ISIN_TICKERS_FILE}')
+            known[isin] = (ticker + suffix, figi_name or fund_name)
+            added.append({'ISIN': isin, 'Symbol': ticker + suffix, 'Name': known[isin][1],
+                          'Added': datetime.date.today().isoformat(), 'Via': 'OpenFIGI'})
+            NOTES[code].append(f'{ticker + suffix} ({known[isin][1]}, {isin}) looked up on OpenFIGI; check it')
+        rows.append(known[isin])
+    if added:
+        tickers = pd.concat([tickers, pd.DataFrame(added)]).sort_values('Symbol')
+        tickers.to_csv(ISIN_TICKERS_FILE, index=False)
+    return pd.DataFrame(rows, columns=['Symbol', 'Name'])
+
+
+def get_constituents_dax():
+    # Holdings of the Xtrackers DAX UCITS ETF, which holds the whole index.
+    # Every member gets .DE (Xetra), including Airbus and Qiagen.
+    return get_constituents_from_xtrackers('LU0274211480', 'GY', '.DE', 'dax')
+
+
 def get_constituents_topix():
     # JPX publishes the TOPIX constituent weights each month (Japanese only,
     # Shift-JIS). Codes may be alphanumeric (e.g. 130A); Yahoo uses <code>.T.
@@ -306,10 +370,8 @@ def nasdaqomx(symbol, suffix):
 
 INDICES = [
     # Europe and Hong Kong majors
-    # DAX prices come from Xetra, so every member gets .DE (Wikipedia lists
-    # Airbus as AIR.PA). FTSE 100 tickers are bare EPICs; Yahoo writes
-    # BT.A as BT-A.L.
-    ('dax', 'DAX', wikipedia('DAX', converter=lambda s: re.sub(r'\.[A-Z]+$', '', s) + '.DE'), 40),
+    # FTSE 100 tickers are bare EPICs; Yahoo writes BT.A as BT-A.L.
+    ('dax', 'DAX', get_constituents_dax, 40),
     ('hsi', 'Hang Seng Index', get_constituents_hsi, 70),
     ('ftse100', 'FTSE 100', wikipedia('FTSE_100_Index', converter=lambda s: s.replace('.', '-') + '.L'), 95),
 
@@ -393,6 +455,10 @@ def record_fetch(updated, code, name, count, error):
     if error is None:
         entry['last_fetched'] = entry['last_attempt']
         entry['count'] = count
+    if NOTES.get(code):
+        entry['note'] = '; '.join(NOTES[code])
+    else:
+        entry.pop('note', None)
 
 
 def load_updated():
