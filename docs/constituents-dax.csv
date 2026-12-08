@@ -7,18 +7,18 @@ ENR.DE,Siemens Energy
 DTE.DE,Deutsche Telekom
 MUV2.DE,Munich Re
 IFX.DE,Infineon Technologies
-DBK.DE,Deutsche Bank
 DB1.DE,Deutsche Börse
+DBK.DE,Deutsche Bank
 DHL.DE,Deutsche Post
 BAYN.DE,Bayer
 BAS.DE,BASF
-RWE.DE,RWE
 EOAN.DE,E.ON
+RWE.DE,RWE
 RHM.DE,Rheinmetall
 ADS.DE,Adidas
 MBG.DE,Mercedes-Benz Group
-DTG.DE,Daimler Truck
 HEI.DE,Heidelberg Materials
+DTG.DE,Daimler Truck
 FRE.DE,Fresenius
 MRK.DE,Merck
 BMW.DE,BMW
@@ -26,9 +26,9 @@ MTX.DE,MTU Aero Engines
 HNR1.DE,Hannover Re
 SHL.DE,Siemens Healthineers
 HEN3.DE,Henkel
-VOW3.DE,Volkswagen Group
 VNA.DE,Vonovia
 SY1.DE,Symrise
+VOW3.DE,Volkswagen Group
 CBK.DE,Commerzbank
 G1A.DE,GEA Group
 QIA.DE,Qiagen
@@ -37,5 +37,5 @@ FME.DE,Fresenius Medical Care
 BEI.DE,Beiersdorf
 BNR.DE,Brenntag
 ZAL.DE,Zalando
-HOT.DE,Hochtief
 G24.DE,Scout24
+HOT.DE,Hochtief
