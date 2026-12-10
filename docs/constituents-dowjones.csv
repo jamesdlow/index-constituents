@@ -6,14 +6,14 @@ MSFT,Microsoft Corp
 V,VISA Inc.
 TRV,"The Travelers Companies, Inc."
 UNH,UNITEDHEALTH GROUP INCORPORATED (Delaware)
+HD,"Home Depot, Inc."
 SHW,The Sherwin-Williams Company
 AAPL,Apple Inc.
-HD,"Home Depot, Inc."
 JPM,JPMorgan Chase & Co.
 AXP,American Express Company
-GOOGL,Alphabet Inc. Class A Common Stock
-IBM,International Business Machines Corporation
 MCD,McDonald's Corporation
+IBM,International Business Machines Corporation
+GOOGL,Alphabet Inc. Class A Common Stock
 JNJ,Johnson & Johnson
 AMZN,Amazon.Com Inc
 HON,"Honeywell International, Inc."
@@ -23,8 +23,8 @@ PG,Procter & Gamble Company
 CRM,"Salesforce, Inc."
 BA,Boeing Company
 MRK,"Merck & Co., Inc."
-NVDA,Nvidia Corp
 DIS,The Walt Disney Company
+NVDA,Nvidia Corp
 WMT,Walmart Inc. Common Stock
 CSCO,"Cisco Systems, Inc. Common Stock (DE)"
 KO,Coca-Cola Company
