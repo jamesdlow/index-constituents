@@ -4,7 +4,8 @@
 # Archive today's constituent lists, but only those that changed.
 #
 # For each index, compares docs/constituents-<code>.csv with its most recent
-# archived snapshot. If the list differs (or there is no snapshot yet), the
+# archived snapshot (all rows, or only the symbols, per the Compare column of
+# supported-indices.csv). If the list differs (or there is no snapshot yet), the
 # CSV and JSON are copied to docs/YYYY/MM/DD/ and the date is added to
 # docs/snapshots.json. Unchanged lists are not copied again.
 #
@@ -24,6 +25,7 @@
 #                                  every archived file (older archives hold
 #                                  a copy for every day or month)
 
+import csv
 import datetime
 import glob
 import json
@@ -40,12 +42,30 @@ DAILY = re.compile(r'^docs/(\d{4})/(\d{2})/(\d{2})/constituents-([a-z0-9]+)\.csv
 MONTHLY = re.compile(r'^docs/(\d{4})/(\d{2})/constituents-([a-z0-9]+)\.csv$')
 
 
-def read_csv_bytes(path):
+def load_compare_modes():
+    # supported-indices.csv says, per index, what counts as a change:
+    #   rows     any row differs (official sources)
+    #   symbols  only the set of symbols differs (Wikipedia and fund
+    #            holdings files, whose company names get reworded often)
+    # Indices not listed there compare rows.
+    with open('supported-indices.csv', encoding='utf-8', newline='') as f:
+        rows = list(csv.reader(f, skipinitialspace=True))
+    col = rows[0].index('Compare') if 'Compare' in rows[0] else None
+    return {r[0]: r[col] for r in rows[1:] if r and col is not None}
+
+
+COMPARE = load_compare_modes()
+
+
+def read_csv_bytes(path, code):
     # Contents for comparison: ignores line endings and row order. Some
     # sources (Slickcharts) list members by weight, so the order shifts daily
     # while the members stay the same.
     with open(path, 'rb') as f:
         lines = f.read().replace(b'\r\n', b'\n').rstrip(b'\n').split(b'\n')
+    if COMPARE.get(code) == 'symbols':
+        symbols = [row[0] for row in csv.reader(l.decode('utf-8') for l in lines[1:]) if row]
+        return '\n'.join(sorted(set(symbols))).encode('utf-8')
     return b'\n'.join(lines[:1] + sorted(lines[1:]))
 
 
@@ -78,7 +98,7 @@ def rebuild():
     for code, dates in by_code.items():
         entries, last = [], None
         for date in sorted(dates):
-            content = read_csv_bytes(f'{DOCS}/{dates[date]}/constituents-{code}.csv')
+            content = read_csv_bytes(f'{DOCS}/{dates[date]}/constituents-{code}.csv', code)
             if content != last:
                 entries.append({'date': date, 'path': dates[date]})
                 last = content
@@ -96,7 +116,7 @@ def archive_today(snapshots, today):
         latest = entries[-1] if entries else None
         if latest and latest['date'] > date:
             continue  # never archive behind a newer snapshot
-        if latest and read_csv_bytes(f"{DOCS}/{latest['path']}/constituents-{code}.csv") == read_csv_bytes(current):
+        if latest and read_csv_bytes(f"{DOCS}/{latest['path']}/constituents-{code}.csv", code) == read_csv_bytes(current, code):
             continue
         os.makedirs(os.path.join(DOCS, path), exist_ok=True)
         for ext in ('csv', 'json'):
@@ -105,7 +125,7 @@ def archive_today(snapshots, today):
             # Re-run on the same day: today's snapshot was overwritten. Drop
             # it if it now matches the snapshot before it.
             entries.pop()
-            if entries and read_csv_bytes(f"{DOCS}/{entries[-1]['path']}/constituents-{code}.csv") == read_csv_bytes(current):
+            if entries and read_csv_bytes(f"{DOCS}/{entries[-1]['path']}/constituents-{code}.csv", code) == read_csv_bytes(current, code):
                 for ext in ('csv', 'json'):
                     os.remove(os.path.join(DOCS, path, f'constituents-{code}.{ext}'))
                 if not os.listdir(os.path.join(DOCS, path)):

@@ -20,7 +20,7 @@ Key points from `.github/copilot-instructions.md`:
 ## Project Layout
 
 - `get-constituents.py`: main scraper; parsers plus an `INDICES` table (code, name, fetcher, minimum rows); writes `docs/constituents-*.{csv,json}`.
-- `supported-indices.csv`: source of truth for supported indices (code/name/start/source/source URL).
+- `supported-indices.csv`: source of truth for supported indices (code/name/start/source/source URL/compare). `Compare` tells update-archive.py what counts as a change: `rows` (any row) or `symbols` (only the symbol set, for Wikipedia and fund holdings sources).
 - `gen-supported-indices-md.py`: builds the README table from `supported-indices.csv` and `docs/updated.json`; `--write` replaces it in README.md between the `supported-indices` markers.
 - `gen-index-html.py`: regenerates `docs/index.html` from `supported-indices.csv`.
 - `isin-tickers.csv`: ISIN -> Yahoo symbol map for sources that list only ISINs (Xtrackers, used for DAX). New ISINs are looked up on OpenFIGI and appended automatically; check rows with Via=OpenFIGI.
@@ -152,7 +152,7 @@ This codebase is script-first and pragmatic. Maintain existing conventions in `g
 
 ## Adding a New Index (Checklist)
 
-1. Add a row to `supported-indices.csv` (Code, Name, Start, Source, Source URL).
+1. Add a row to `supported-indices.csv` (Code, Name, Start, Source, Source URL, Compare).
 2. Implement `get_constituents_<code>()` in `get-constituents.py`.
 3. Wire it into the `__main__` section so outputs are written to:
    - `docs/constituents-<code>.csv`

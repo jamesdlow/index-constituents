@@ -1,29 +1,29 @@
-Code, Name, Start, Source, Source URL
-csi300, CSI 300 (沪深300), 2023/07, CSI, https://www.csindex.com.cn/en/indices/index-detail/000300
-csi500, CSI 500 (中证500), 2024/02, CSI, https://www.csindex.com.cn/en/indices/index-detail/000905
-csi1000, CSI 1000 (中证1000), 2024/02, CSI, https://www.csindex.com.cn/en/indices/index-detail/000852
-sse, SSE (上证综指), 2023/07, CSI, https://www.csindex.com.cn/en/indices/index-detail/000001
-szse, SZSE (深证成指), 2023/07, SZSE, https://www.szse.cn/market/exponent/sample/index.html
-nasdaq100, NASDAQ 100, 1995/01/27, Slickcharts, https://www.slickcharts.com/nasdaq100
-sp500, S&P 500, 1970/03/05, Slickcharts, https://www.slickcharts.com/sp500
-dowjones, Dow Jones, 1982/08/30, Slickcharts, https://www.slickcharts.com/dowjones
-russell2000, Russell 2000, 2026/12, iShares IWM holdings, https://www.ishares.com/us/products/239710/ishares-russell-2000-etf
-dax, DAX, 1987/12/30, Xtrackers DAX holdings, https://etf.dws.com/en-gb/LU0274211480-dax-ucits-etf-1c/
-hsi, HSI (恒生指数), 2024/01, Hang Seng Indexes, https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hsi
-ftse100, FTSE 100, 1984/01/03, Wikipedia, https://en.wikipedia.org/wiki/FTSE_100_Index
-ftsemib, FTSE MIB, 2026/04, Wikipedia, https://en.wikipedia.org/wiki/FTSE_MIB
-cac40, CAC 40, 2026/12, Wikipedia, https://en.wikipedia.org/wiki/CAC_40
-eurostoxx50, EURO STOXX 50, 2026/12, Wikipedia, https://en.wikipedia.org/wiki/EURO_STOXX_50
-ibex35, IBEX 35, 2026/12, Wikipedia, https://en.wikipedia.org/wiki/IBEX_35
-omxs30, OMXS30, 2009/06/11, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/OMXS30
-nikkei225, Nikkei 225, 2026/12, Nikkei, https://indexes.nikkei.co.jp/en/nkave/index/component?idx=nk225
-topix, TOPIX, 2026/12, JPX, https://www.jpx.co.jp/english/markets/indices/topix/
-asx200, S&P/ASX 200, 2026/12, iShares IOZ holdings, https://www.blackrock.com/au/products/251852/ishares-core-sp-asx-200-etf
-nifty50, NIFTY 50, 2008/01, NIFTY Indices, https://www.niftyindices.com/indices/equity/broad-based-indices/nifty--50
-nqglci, NASDAQ Global Large Cap Index, 2012/12/12, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQGLCI
-nqbr, NASDAQ Brazil Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQBR
-nqbrlc, NASDAQ Brazil Large Cap Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQBRLC
-nqca, NASDAQ Canada Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQCA
-nqcalc, NASDAQ Canada Large Cap Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQCALC
-nqmx, NASDAQ Mexico Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQMX
-nqmxlc, NASDAQ Mexico Large Cap Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQMXLC
+Code, Name, Start, Source, Source URL, Compare
+csi300, CSI 300 (沪深300), 2023/07, CSI, https://www.csindex.com.cn/en/indices/index-detail/000300, rows
+csi500, CSI 500 (中证500), 2024/02, CSI, https://www.csindex.com.cn/en/indices/index-detail/000905, rows
+csi1000, CSI 1000 (中证1000), 2024/02, CSI, https://www.csindex.com.cn/en/indices/index-detail/000852, rows
+sse, SSE (上证综指), 2023/07, CSI, https://www.csindex.com.cn/en/indices/index-detail/000001, rows
+szse, SZSE (深证成指), 2023/07, SZSE, https://www.szse.cn/market/exponent/sample/index.html, rows
+nasdaq100, NASDAQ 100, 1995/01/27, Slickcharts, https://www.slickcharts.com/nasdaq100, symbols
+sp500, S&P 500, 1970/03/05, Slickcharts, https://www.slickcharts.com/sp500, symbols
+dowjones, Dow Jones, 1982/08/30, Slickcharts, https://www.slickcharts.com/dowjones, symbols
+russell2000, Russell 2000, 2026/12, iShares IWM holdings, https://www.ishares.com/us/products/239710/ishares-russell-2000-etf, symbols
+dax, DAX, 1987/12/30, Xtrackers DAX holdings, https://etf.dws.com/en-gb/LU0274211480-dax-ucits-etf-1c/, symbols
+hsi, HSI (恒生指数), 2024/01, Hang Seng Indexes, https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hsi, rows
+ftse100, FTSE 100, 1984/01/03, Wikipedia, https://en.wikipedia.org/wiki/FTSE_100_Index, symbols
+ftsemib, FTSE MIB, 2026/04, Wikipedia, https://en.wikipedia.org/wiki/FTSE_MIB, symbols
+cac40, CAC 40, 2026/12, Wikipedia, https://en.wikipedia.org/wiki/CAC_40, symbols
+eurostoxx50, EURO STOXX 50, 2026/12, Wikipedia, https://en.wikipedia.org/wiki/EURO_STOXX_50, symbols
+ibex35, IBEX 35, 2026/12, Wikipedia, https://en.wikipedia.org/wiki/IBEX_35, symbols
+omxs30, OMXS30, 2009/06/11, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/OMXS30, rows
+nikkei225, Nikkei 225, 2026/12, Nikkei, https://indexes.nikkei.co.jp/en/nkave/index/component?idx=nk225, rows
+topix, TOPIX, 2026/12, JPX, https://www.jpx.co.jp/english/markets/indices/topix/, rows
+asx200, S&P/ASX 200, 2026/12, iShares IOZ holdings, https://www.blackrock.com/au/products/251852/ishares-core-sp-asx-200-etf, symbols
+nifty50, NIFTY 50, 2008/01, NIFTY Indices, https://www.niftyindices.com/indices/equity/broad-based-indices/nifty--50, rows
+nqglci, NASDAQ Global Large Cap Index, 2012/12/12, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQGLCI, rows
+nqbr, NASDAQ Brazil Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQBR, rows
+nqbrlc, NASDAQ Brazil Large Cap Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQBRLC, rows
+nqca, NASDAQ Canada Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQCA, rows
+nqcalc, NASDAQ Canada Large Cap Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQCALC, rows
+nqmx, NASDAQ Mexico Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQMX, rows
+nqmxlc, NASDAQ Mexico Large Cap Index, 2012/12/03, Nasdaq, https://indexes.nasdaqomx.com/Index/Overview/NQMXLC, rows
