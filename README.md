@@ -112,7 +112,7 @@ This writes `docs/constituents-<code>.csv` and `.json`. An index whose source fa
 ```
 
 * `last_fetched`: the last time the list was fetched successfully. If it is old, the source has been failing and the list may be stale.
-* `ok` and `error`: whether the latest attempt worked, and why not.
+* `ok` and `error`: whether the latest attempt worked, and why not. A failing source is retried within the run after 5 and 20 minutes before it counts as failed; the previous list is kept.
 * `last_changed`: the date membership last changed, which is the date of the newest archived snapshot.
 * `note` (only when present): something worth checking from the latest fetch, such as a ticker that was looked up automatically.
 

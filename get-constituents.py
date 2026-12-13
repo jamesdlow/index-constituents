@@ -12,6 +12,7 @@
 import datetime
 import io
 import json
+import os
 import random
 import re
 import sys
@@ -24,6 +25,11 @@ from selectorlib import Extractor
 
 ua = UserAgent()
 n_retries = 5
+
+# After the first pass, indices that still failed are tried again after these
+# waits (seconds), so a source that is down for a few minutes does not fail
+# the run. Override with RETRY_DELAYS="300,900" (empty for none).
+RETRY_DELAYS = [int(x) for x in os.environ.get('RETRY_DELAYS', '300,900').split(',') if x.strip()]
 
 # Wikipedia asks automated clients to identify themselves.
 WIKIPEDIA_HEADERS = {'User-Agent': 'index-constituents/1.0 (https://github.com/jamesdlow/index-constituents)'}
@@ -480,15 +486,23 @@ def save_updated(updated):
 if __name__ == '__main__':
     # Optionally fetch only some indices: ./get-constituents.py topix nikkei225
     only = set(sys.argv[1:])
-    status = 0
     updated = load_updated()
-    for code, name, func, min_rows in INDICES:
-        if only and code not in only:
-            continue
-        count, error = fetch_and_save(code, name, func, min_rows)
-        record_fetch(updated, code, name, count, error)
-        if error:
-            status = 1
+    pending = [row for row in INDICES if not only or row[0] in only]
+    for round_no, delay in enumerate([0] + RETRY_DELAYS):
+        if not pending:
+            break
+        if delay:
+            print(f'\n{len(pending)} failed ({", ".join(r[0] for r in pending)}); '
+                  f'retry round {round_no} in {delay // 60} min...' if delay >= 60 else f'retry round {round_no} in {delay} s...')
+            time.sleep(delay)
+        failed = []
+        for code, name, func, min_rows in pending:
+            count, error = fetch_and_save(code, name, func, min_rows)
+            record_fetch(updated, code, name, count, error)
+            if error:
+                failed.append((code, name, func, min_rows))
+        pending = failed
+    status = 1 if pending else 0
 
     save_updated(updated)
     print('Done.')
