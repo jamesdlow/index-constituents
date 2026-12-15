@@ -2,15 +2,15 @@ Symbol,Name
 GS,Goldman Sachs Group Inc.
 CAT,Caterpillar Inc.
 AMGN,Amgen Inc
-V,VISA Inc.
 MSFT,Microsoft Corp
+V,VISA Inc.
 TRV,"The Travelers Companies, Inc."
 SHW,The Sherwin-Williams Company
 UNH,UNITEDHEALTH GROUP INCORPORATED (Delaware)
 HD,"Home Depot, Inc."
 AAPL,Apple Inc.
-AXP,American Express Company
 JPM,JPMorgan Chase & Co.
+AXP,American Express Company
 MCD,McDonald's Corporation
 IBM,International Business Machines Corporation
 GOOGL,Alphabet Inc. Class A Common Stock
@@ -24,8 +24,8 @@ CRM,"Salesforce, Inc."
 BA,Boeing Company
 MRK,"Merck & Co., Inc."
 DIS,The Walt Disney Company
-NVDA,Nvidia Corp
 WMT,Walmart Inc. Common Stock
 CSCO,"Cisco Systems, Inc. Common Stock (DE)"
+NVDA,Nvidia Corp
 KO,Coca-Cola Company
 NKE,"Nike, Inc."

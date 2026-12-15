@@ -2,253 +2,253 @@
   "dax": {
     "last_changed": "2026-12-06",
     "name": "DAX",
-    "last_attempt": "2026-12-14T22:04:37Z",
+    "last_attempt": "2026-12-15T22:04:38Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:37Z",
+    "last_fetched": "2026-12-15T22:04:38Z",
     "count": 40
   },
   "hsi": {
     "last_changed": "2026-12-04",
     "name": "Hang Seng Index",
-    "last_attempt": "2026-12-14T22:04:38Z",
+    "last_attempt": "2026-12-15T22:04:39Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:38Z",
+    "last_fetched": "2026-12-15T22:04:39Z",
     "count": 95
   },
   "ftse100": {
     "last_changed": "2026-12-04",
     "name": "FTSE 100",
-    "last_attempt": "2026-12-14T22:04:38Z",
+    "last_attempt": "2026-12-15T22:04:39Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:38Z",
+    "last_fetched": "2026-12-15T22:04:39Z",
     "count": 100
   },
   "csi300": {
     "last_changed": "2026-12-14",
     "name": "CSI 300",
-    "last_attempt": "2026-12-14T22:04:39Z",
+    "last_attempt": "2026-12-15T22:04:41Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:39Z",
+    "last_fetched": "2026-12-15T22:04:41Z",
     "count": 300
   },
   "csi500": {
-    "last_changed": "2026-12-04",
+    "last_changed": "2026-12-15",
     "name": "CSI 500",
-    "last_attempt": "2026-12-14T22:04:41Z",
+    "last_attempt": "2026-12-15T22:04:43Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:41Z",
-    "count": 593
+    "last_fetched": "2026-12-15T22:04:43Z",
+    "count": 600
   },
   "csi1000": {
     "last_changed": "2026-12-14",
     "name": "CSI 1000",
-    "last_attempt": "2026-12-14T22:04:43Z",
+    "last_attempt": "2026-12-15T22:04:46Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:43Z",
+    "last_fetched": "2026-12-15T22:04:46Z",
     "count": 1000
   },
   "sse": {
-    "last_changed": "2026-12-14",
+    "last_changed": "2026-12-15",
     "name": "SSE",
-    "last_attempt": "2026-12-14T22:04:45Z",
+    "last_attempt": "2026-12-15T22:04:49Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:45Z",
+    "last_fetched": "2026-12-15T22:04:49Z",
     "count": 2244
   },
   "szse": {
     "last_changed": "2026-12-14",
     "name": "SZSE",
-    "last_attempt": "2026-12-14T22:04:54Z",
+    "last_attempt": "2026-12-15T22:06:23Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:54Z",
+    "last_fetched": "2026-12-15T22:06:23Z",
     "count": 500
   },
   "nasdaq100": {
     "last_changed": "2026-12-01",
     "name": "NASDAQ 100",
-    "last_attempt": "2026-12-14T22:04:54Z",
+    "last_attempt": "2026-12-15T22:06:24Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:54Z",
+    "last_fetched": "2026-12-15T22:06:24Z",
     "count": 101
   },
   "sp500": {
     "last_changed": "2026-12-05",
     "name": "S&P 500",
-    "last_attempt": "2026-12-14T22:04:55Z",
+    "last_attempt": "2026-12-15T22:06:24Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:55Z",
+    "last_fetched": "2026-12-15T22:06:24Z",
     "count": 503
   },
   "dowjones": {
     "last_changed": "2026-12-01",
     "name": "Dow Jones",
-    "last_attempt": "2026-12-14T22:04:55Z",
+    "last_attempt": "2026-12-15T22:06:24Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:55Z",
+    "last_fetched": "2026-12-15T22:06:24Z",
     "count": 30
   },
   "russell2000": {
     "name": "Russell 2000",
-    "last_attempt": "2026-12-14T22:04:55Z",
+    "last_attempt": "2026-12-15T22:06:24Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:55Z",
-    "count": 2009,
-    "last_changed": "2026-12-14"
+    "last_fetched": "2026-12-15T22:06:24Z",
+    "count": 1995,
+    "last_changed": "2026-12-15"
   },
   "eurostoxx50": {
     "name": "EURO STOXX 50",
-    "last_attempt": "2026-12-14T22:04:55Z",
+    "last_attempt": "2026-12-15T22:06:24Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:55Z",
+    "last_fetched": "2026-12-15T22:06:24Z",
     "count": 50,
     "last_changed": "2026-12-04"
   },
   "cac40": {
     "name": "CAC 40",
-    "last_attempt": "2026-12-14T22:04:55Z",
+    "last_attempt": "2026-12-15T22:06:25Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:55Z",
+    "last_fetched": "2026-12-15T22:06:25Z",
     "count": 40,
     "last_changed": "2026-12-04"
   },
   "ibex35": {
     "name": "IBEX 35",
-    "last_attempt": "2026-12-14T22:04:55Z",
+    "last_attempt": "2026-12-15T22:06:25Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:55Z",
+    "last_fetched": "2026-12-15T22:06:25Z",
     "count": 35,
     "last_changed": "2026-12-04"
   },
   "ftsemib": {
     "last_changed": "2026-12-04",
     "name": "FTSE MIB",
-    "last_attempt": "2026-12-14T22:04:55Z",
+    "last_attempt": "2026-12-15T22:06:25Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:55Z",
+    "last_fetched": "2026-12-15T22:06:25Z",
     "count": 40
   },
   "omxs30": {
-    "last_changed": "2026-12-04",
+    "last_changed": "2026-12-15",
     "name": "OMXS30",
-    "last_attempt": "2026-12-14T22:04:56Z",
+    "last_attempt": "2026-12-15T22:06:25Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:56Z",
-    "count": 31
+    "last_fetched": "2026-12-15T22:06:25Z",
+    "count": 30
   },
   "nikkei225": {
     "name": "Nikkei 225",
-    "last_attempt": "2026-12-14T22:04:57Z",
+    "last_attempt": "2026-12-15T22:06:26Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:57Z",
+    "last_fetched": "2026-12-15T22:06:26Z",
     "count": 225,
     "last_changed": "2026-12-04"
   },
   "topix": {
     "name": "TOPIX",
-    "last_attempt": "2026-12-14T22:04:58Z",
+    "last_attempt": "2026-12-15T22:06:26Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:58Z",
+    "last_fetched": "2026-12-15T22:06:26Z",
     "count": 1668,
     "last_changed": "2026-12-04"
   },
   "nifty50": {
     "last_changed": "2026-12-04",
     "name": "NIFTY 50",
-    "last_attempt": "2026-12-14T22:04:58Z",
+    "last_attempt": "2026-12-15T22:06:27Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:58Z",
+    "last_fetched": "2026-12-15T22:06:27Z",
     "count": 50
   },
   "asx200": {
     "name": "S&P/ASX 200",
-    "last_attempt": "2026-12-14T22:04:59Z",
+    "last_attempt": "2026-12-15T22:06:27Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:04:59Z",
+    "last_fetched": "2026-12-15T22:06:27Z",
     "count": 201,
     "last_changed": "2026-12-10"
   },
   "nqglci": {
-    "last_changed": "2026-12-04",
+    "last_changed": "2026-12-15",
     "name": "NASDAQ Global Large Cap Index",
-    "last_attempt": "2026-12-14T22:05:01Z",
+    "last_attempt": "2026-12-15T22:06:29Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:05:01Z",
-    "count": 883
+    "last_fetched": "2026-12-15T22:06:29Z",
+    "count": 884
   },
   "nqbr": {
     "last_changed": "2026-12-04",
     "name": "NASDAQ Brazil Index",
-    "last_attempt": "2026-12-14T22:05:03Z",
+    "last_attempt": "2026-12-15T22:06:30Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:05:03Z",
+    "last_fetched": "2026-12-15T22:06:30Z",
     "count": 137
   },
   "nqbrlc": {
     "last_changed": "2026-12-04",
     "name": "NASDAQ Brazil Large Cap Index",
-    "last_attempt": "2026-12-14T22:05:05Z",
+    "last_attempt": "2026-12-15T22:06:32Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:05:05Z",
+    "last_fetched": "2026-12-15T22:06:32Z",
     "count": 26
   },
   "nqca": {
     "last_changed": "2026-12-09",
     "name": "NASDAQ Canada Index",
-    "last_attempt": "2026-12-14T22:05:07Z",
+    "last_attempt": "2026-12-15T22:06:33Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:05:07Z",
+    "last_fetched": "2026-12-15T22:06:33Z",
     "count": 305
   },
   "nqcalc": {
     "last_changed": "2026-12-08",
     "name": "NASDAQ Canada Large Cap Index",
-    "last_attempt": "2026-12-14T22:05:09Z",
+    "last_attempt": "2026-12-15T22:06:35Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:05:09Z",
+    "last_fetched": "2026-12-15T22:06:35Z",
     "count": 32
   },
   "nqmx": {
-    "last_changed": "2026-12-04",
+    "last_changed": "2026-12-15",
     "name": "NASDAQ Mexico Index",
-    "last_attempt": "2026-12-14T22:05:11Z",
+    "last_attempt": "2026-12-15T22:06:36Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:05:11Z",
-    "count": 45
+    "last_fetched": "2026-12-15T22:06:36Z",
+    "count": 46
   },
   "nqmxlc": {
-    "last_changed": "2026-12-04",
+    "last_changed": "2026-12-15",
     "name": "NASDAQ Mexico Large Cap Index",
-    "last_attempt": "2026-12-14T22:05:13Z",
+    "last_attempt": "2026-12-15T22:06:37Z",
     "ok": true,
     "error": null,
-    "last_fetched": "2026-12-14T22:05:13Z",
-    "count": 12
+    "last_fetched": "2026-12-15T22:06:37Z",
+    "count": 13
   }
 }
