@@ -8,8 +8,8 @@ DTE.DE,Deutsche Telekom
 MUV2.DE,Munich Re
 IFX.DE,Infineon Technologies
 DB1.DE,Deutsche Börse
-BAYN.DE,Bayer
 DBK.DE,Deutsche Bank
+BAYN.DE,Bayer
 DHL.DE,Deutsche Post
 BAS.DE,BASF
 EOAN.DE,E.ON
@@ -18,10 +18,10 @@ RHM.DE,Rheinmetall
 ADS.DE,Adidas
 MBG.DE,Mercedes-Benz Group
 DTG.DE,Daimler Truck
-HEI.DE,Heidelberg Materials
 FRE.DE,Fresenius
-BMW.DE,BMW
+HEI.DE,Heidelberg Materials
 MRK.DE,Merck
+BMW.DE,BMW
 MTX.DE,MTU Aero Engines
 HNR1.DE,Hannover Re
 SHL.DE,Siemens Healthineers
@@ -35,7 +35,7 @@ QIA.DE,Qiagen
 CON.DE,Continental
 FME.DE,Fresenius Medical Care
 BEI.DE,Beiersdorf
-BNR.DE,Brenntag
 HOT.DE,Hochtief
+BNR.DE,Brenntag
 G24.DE,Scout24
 ZAL.DE,Zalando

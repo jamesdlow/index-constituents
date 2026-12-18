@@ -1,4 +1,5 @@
 Symbol,Name
+$SYY$,SYSCO CP
 000270,KIA CORP. Rg
 000660,SK hynix Rg
 005380,Hyundai Motor Rg
@@ -806,7 +807,6 @@ SU,Schneider El
 SUZB3,Suzano Rg
 SWED-A,Swedbank -A-
 SYK,STRYKER CP
-SYY,SYSCO CP
 T,AT&T INC.
 TD,Toronto-Dominion Rg
 TDG,TRANSDIGM GRP INC
