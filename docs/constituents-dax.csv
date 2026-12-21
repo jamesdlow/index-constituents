@@ -1,6 +1,6 @@
 Symbol,Name
-SIE.DE,Siemens
 SAP.DE,SAP
+SIE.DE,Siemens
 ALV.DE,Allianz
 AIR.DE,Airbus
 ENR.DE,Siemens Energy
@@ -9,8 +9,8 @@ MUV2.DE,Munich Re
 IFX.DE,Infineon Technologies
 DB1.DE,Deutsche Börse
 DBK.DE,Deutsche Bank
-BAYN.DE,Bayer
 DHL.DE,Deutsche Post
+BAYN.DE,Bayer
 BAS.DE,BASF
 EOAN.DE,E.ON
 RWE.DE,RWE
@@ -22,20 +22,20 @@ FRE.DE,Fresenius
 HEI.DE,Heidelberg Materials
 MRK.DE,Merck
 BMW.DE,BMW
-MTX.DE,MTU Aero Engines
 HNR1.DE,Hannover Re
 SHL.DE,Siemens Healthineers
+MTX.DE,MTU Aero Engines
 VOW3.DE,Volkswagen Group
+SY1.DE,Symrise
 VNA.DE,Vonovia
 HEN3.DE,Henkel
-SY1.DE,Symrise
 CBK.DE,Commerzbank
 G1A.DE,GEA Group
 QIA.DE,Qiagen
 CON.DE,Continental
 FME.DE,Fresenius Medical Care
 BEI.DE,Beiersdorf
-HOT.DE,Hochtief
 BNR.DE,Brenntag
+HOT.DE,Hochtief
 G24.DE,Scout24
 ZAL.DE,Zalando
