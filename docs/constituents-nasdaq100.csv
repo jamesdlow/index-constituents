@@ -13,14 +13,14 @@ TSLA,"Tesla, Inc. Common Stock"
 WMT,Walmart Inc. Common Stock
 MU,"Micron Technology, Inc."
 AMD,Advanced Micro Devices
-ASML,ASML Holding NV
 CSCO,"Cisco Systems, Inc. Common Stock (DE)"
+ASML,ASML Holding NV
 PLTR,Palantir Technologies Inc. Class A Common Stock
 COST,Costco Wholesale Corp
 PANW,"Palo Alto Networks, Inc. Common Stock"
 INTC,Intel Corp
-TXN,Texas Instruments Incorporated
 NFLX,NetFlix Inc
+TXN,Texas Instruments Incorporated
 CRWD,"CrowdStrike Holdings, Inc. Class A Common Stock"
 AMGN,Amgen Inc
 AMAT,Applied Materials Inc
@@ -30,14 +30,14 @@ LRCX,Lam Research Corp
 GILD,Gilead Sciences Inc
 ARM,Arm Holdings plc American Depositary Shares
 PEP,"PepsiCo, Inc."
-KLAC,KLA Corporation Common Stock
 TMUS,"T-Mobile US, Inc."
-ADI,"Analog Devices, Inc."
+KLAC,KLA Corporation Common Stock
 QCOM,Qualcomm Inc
+ADI,"Analog Devices, Inc."
 APP,Applovin Corporation Class A Common Stock
 ISRG,Intuitive Surgical Inc.
-MRVL,"Marvell Technology, Inc. Common Stock"
 FTNT,"Fortinet, Inc."
+MRVL,"Marvell Technology, Inc. Common Stock"
 STX,Seagate Technology Holdings PLC Ordinary Shares (Ireland)
 WDC,Western Digital Corp.
 VRTX,Vertex Pharmaceuticals Inc
@@ -55,28 +55,28 @@ CMCSA,Comcast Corp
 CSX,CSX Corporation
 CTAS,Cintas Corp
 MNST,Monster Beverage Corporation
+ADBE,Adobe Inc.
 SNPS,Synopsys Inc
 MDLZ,"Mondelez International, Inc. Class A"
-ADBE,Adobe Inc.
 HLT,Hilton Worldwide Holdings Inc. Common Stock
 MELI,"Mercado Libre, Inc"
-CDNS,Cadence Design Systems
 GM,General Motors Company Common Stock
 DASH,"DoorDash, Inc. Class A Common Stock"
+CDNS,Cadence Design Systems
 INTU,Intuit Inc
 HON,"Honeywell International, Inc."
 ORLY,"O'Reilly Automotive, Inc."
-MPWR,"Monolithic Power Systems, Inc."
 DDOG,"Datadog, Inc. Class A Common Stock"
+MPWR,"Monolithic Power Systems, Inc."
 AEP,"American Electric Power Company, Inc."
 NXPI,NXP Semiconductors N.V.
-ROST,Ross Stores Inc
 KMB,Kimberly-Clark Corp.
+ROST,Ross Stores Inc
 FAST,Fastenal Co
-LITE,Lumentum Holdings Inc. Common Stock
 IDXX,Idexx Laboratories Inc
-HONA,Honeywell Aerospace Inc. Common Stock
+LITE,Lumentum Holdings Inc. Common Stock
 PCAR,Paccar Inc
+HONA,Honeywell Aerospace Inc. Common Stock
 XEL,"Xcel Energy, Inc."
 CCEP,Coca-Cola Europacific Partners plc Ordinary Shares
 FANG,"Diamondback Energy, Inc."
@@ -85,18 +85,18 @@ KDP,Keurig Dr Pepper Inc.
 PYPL,"PayPal Holdings, Inc. Common Stock"
 EXC,Exelon Corporation
 ADSK,Autodesk Inc
+FER,Ferrovial N.V. Ordinary Shares
 ROP,"Roper Technologies, Inc. Common Stock"
 TRI,Thomson Reuters Corporation Common Shares
-FER,Ferrovial N.V. Ordinary Shares
-TTWO,Take-Two Interactive Software Inc
 PAYX,Paychex Inc
 WDAY,"Workday, Inc. Class A Common Stock"
+TTWO,Take-Two Interactive Software Inc
 RKLB,Rocket Lab Corporation Common Stock
 MDLN,Medline Inc. Class A common stock
 ALAB,"Astera Labs, Inc. Common Stock"
 GEHC,GE HealthCare Technologies Inc. Common Stock
-TER,"Teradyne, Inc. Common Stock"
 AXON,"Axon Enterprise, Inc. Common Stock"
+TER,"Teradyne, Inc. Common Stock"
 CPRT,Copart Inc
-NBIS,Nebius Group N.V. Class A Ordinary Shares
 MSTR,Strategy Inc Common Stock Class A
+NBIS,Nebius Group N.V. Class A Ordinary Shares
