@@ -80,6 +80,43 @@ def get_constituents_from_csindex(url, headers=None):
     return df
 
 
+def get_constituents_from_cnindex(code):
+    # CNINDEX (Shenzhen Securities Information) compiles the Shenzhen indices.
+    # The file is ordered by weight; sort by symbol so it does not reshuffle
+    # daily and matches the exchange's own file.
+    url = f'https://www.cnindex.com.cn/sample-detail/download?indexcode={code}'
+    r = requests.get(url, headers=browser_headers(), timeout=30)
+    r.raise_for_status()
+    df = pd.read_excel(io.BytesIO(r.content), dtype=str)
+    df = df[['样本代码', '样本简称']]
+    df.columns = ['Symbol', 'Name']
+    df = df.dropna()
+    bad = df[~df['Symbol'].str.fullmatch(r'[03]\d{5}')]
+    if len(bad):
+        raise ValueError(f'unexpected codes on {url}: {bad["Symbol"].tolist()[:5]}')
+    df['Symbol'] = df['Symbol'] + '.SZ'
+    return df.sort_values('Symbol', ignore_index=True)
+
+
+def get_constituents_szse():
+    # CNINDEX first; the exchange's own site if that fails or looks incomplete.
+    # www.szse.cn is often unreachable from GitHub's servers.
+    try:
+        df = get_constituents_from_cnindex('399001')
+        if len(df) < 400:
+            raise ValueError(f'only {len(df)} constituents from CNINDEX')
+        return df
+    except Exception as e:
+        print(f'  CNINDEX failed, trying www.szse.cn: {e}')
+        cnindex_error = e
+    try:
+        df = get_constituents_from_csindex('https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xls&CATALOGID=1747_zs&ZSDM=399001')
+    except Exception as e:
+        raise RuntimeError(f'CNINDEX: {cnindex_error}; www.szse.cn: {e}') from e
+    NOTES['szse'] = ['fetched from the backup source, www.szse.cn']
+    return df
+
+
 def get_constituents_from_slickcharts(url, headers=None):
     selector_yml = '''
                     Symbol:
@@ -386,7 +423,7 @@ INDICES = [
     ('csi500', 'CSI 500', csindex('000500'), 490),
     ('csi1000', 'CSI 1000', csindex('000852'), 990),
     ('sse', 'SSE', csindex('000001'), 1000),
-    ('szse', 'SZSE', lambda: get_constituents_from_csindex('https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xls&CATALOGID=1747_zs&ZSDM=399001'), 400),
+    ('szse', 'SZSE', get_constituents_szse, 400),
 
     # US
     ('nasdaq100', 'NASDAQ 100', slickcharts('nasdaq100'), 100),

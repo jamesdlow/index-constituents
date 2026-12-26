@@ -3,7 +3,7 @@ csi300, CSI 300 (沪深300), 2023/07, CSI, https://www.csindex.com.cn/en/indices
 csi500, CSI 500 (中证500), 2024/02, CSI, https://www.csindex.com.cn/en/indices/index-detail/000905, rows
 csi1000, CSI 1000 (中证1000), 2024/02, CSI, https://www.csindex.com.cn/en/indices/index-detail/000852, rows
 sse, SSE (上证综指), 2023/07, CSI, https://www.csindex.com.cn/en/indices/index-detail/000001, rows
-szse, SZSE (深证成指), 2023/07, SZSE, https://www.szse.cn/market/exponent/sample/index.html, rows
+szse, SZSE (深证成指), 2023/07, CNINDEX, https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399001, symbols
 nasdaq100, NASDAQ 100, 1995/01/27, Slickcharts, https://www.slickcharts.com/nasdaq100, symbols
 sp500, S&P 500, 1970/03/05, Slickcharts, https://www.slickcharts.com/sp500, symbols
 dowjones, Dow Jones, 1982/08/30, Slickcharts, https://www.slickcharts.com/dowjones, symbols

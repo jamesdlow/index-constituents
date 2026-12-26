@@ -20,7 +20,7 @@ Key points from `.github/copilot-instructions.md`:
 ## Project Layout
 
 - `get-constituents.py`: main scraper; parsers plus an `INDICES` table (code, name, fetcher, minimum rows); writes `docs/constituents-*.{csv,json}`.
-- `supported-indices.csv`: source of truth for supported indices (code/name/start/source/source URL/compare). `Compare` tells update-archive.py what counts as a change: `rows` (any row) or `symbols` (only the symbol set, for Wikipedia and fund holdings sources).
+- `supported-indices.csv`: source of truth for supported indices (code/name/start/source/source URL/compare). `Compare` tells update-archive.py what counts as a change: `rows` (any row) or `symbols` (only the symbol set, for Wikipedia and fund holdings sources, and SZSE, which has a backup source).
 - `gen-supported-indices-md.py`: builds the README table from `supported-indices.csv` and `docs/updated.json`; `--write` replaces it in README.md between the `supported-indices` markers.
 - `gen-index-html.py`: regenerates `docs/index.html` from `supported-indices.csv`.
 - Retries: each index gets 5 quick attempts; indices still failing are retried after 5 and then 15 more minutes (`RETRY_DELAYS`, seconds, comma-separated; empty disables).

@@ -34,7 +34,7 @@ Download links point at the files in this repository via `raw.githubusercontent.
 | csi500      | CSI 500 (中证500)               | 2024/02    | 2026-12-15    | [CSI](https://www.csindex.com.cn/en/indices/index-detail/000905)                                    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi500.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi500.csv)           |
 | csi1000     | CSI 1000 (中证1000)             | 2024/02    | 2026-12-23    | [CSI](https://www.csindex.com.cn/en/indices/index-detail/000852)                                    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi1000.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-csi1000.csv)         |
 | sse         | SSE (上证综指)                    | 2023/07    | 2026-12-25    | [CSI](https://www.csindex.com.cn/en/indices/index-detail/000001)                                    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sse.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sse.csv)                 |
-| szse        | SZSE (深证成指)                   | 2023/07    | 2026-12-21 ⚠️ | [SZSE](https://www.szse.cn/market/exponent/sample/index.html)                                       | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-szse.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-szse.csv)               |
+| szse        | SZSE (深证成指)                   | 2023/07    | 2026-12-21 ⚠️ | [CNINDEX](https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399001)          | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-szse.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-szse.csv)               |
 | nasdaq100   | NASDAQ 100                    | 1995/01/27 | 2026-12-21    | [Slickcharts](https://www.slickcharts.com/nasdaq100)                                                | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nasdaq100.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-nasdaq100.csv)     |
 | sp500       | S&P 500                       | 1970/03/05 | 2026-12-22    | [Slickcharts](https://www.slickcharts.com/sp500)                                                    | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sp500.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-sp500.csv)             |
 | dowjones    | Dow Jones                     | 1982/08/30 | 2026-12-01    | [Slickcharts](https://www.slickcharts.com/dowjones)                                                 | [json](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-dowjones.json) / [csv](https://raw.githubusercontent.com/jamesdlow/index-constituents/main/docs/constituents-dowjones.csv)       |
@@ -114,7 +114,7 @@ This writes `docs/constituents-<code>.csv` and `.json`. An index whose source fa
 * `last_fetched`: the last time the list was fetched successfully. If it is old, the source has been failing and the list may be stale.
 * `ok` and `error`: whether the latest attempt worked, and why not. A failing source is retried within the run after 5 and 20 minutes before it counts as failed; the previous list is kept.
 * `last_changed`: the date membership last changed, which is the date of the newest archived snapshot.
-* `note` (only when present): something worth checking from the latest fetch, such as a ticker that was looked up automatically.
+* `note` (only when present): something worth checking from the latest fetch, such as a ticker that was looked up automatically or a list that came from a backup source.
 
 ## Historical data
 
@@ -143,7 +143,7 @@ df = pd.read_csv(f"{BASE}/{path}/constituents-sp500.csv")
 
 The GitHub Action runs `update-daily.sh` every day at 22:00 UTC: `get-constituents.py` fetches every index and records the result in `updated.json`, then `update-archive.py` copies each list that differs from its latest snapshot into `docs/YYYY/MM/DD/` and adds it to `snapshots.json`.
 
-Snapshots from before this fork come from jcoffi's daily archive (`$PATH` like `2024/06/24`) and yfiua's monthly archive (`$PATH` like `2023/07`, taken on the 1st). A new snapshot is kept only when the list differs from the one before it, ignoring row order (Slickcharts reorders by weight daily). For lists from Wikipedia and fund holdings files (Slickcharts, iShares, Xtrackers), where company names get reworded often, only the symbols are compared, so a name-only edit shows up in the current file but does not create a snapshot; this is the `Compare` column of `supported-indices.csv`. Copies that matched the snapshot before them were removed; they remain in git history. To rebuild `snapshots.json` from the files: `./update-archive.py --rebuild`.
+Snapshots from before this fork come from jcoffi's daily archive (`$PATH` like `2024/06/24`) and yfiua's monthly archive (`$PATH` like `2023/07`, taken on the 1st). A new snapshot is kept only when the list differs from the one before it, ignoring row order (Slickcharts reorders by weight daily). For lists from Wikipedia and fund holdings files (Slickcharts, iShares, Xtrackers), where company names get reworded often, only the symbols are compared, so a name-only edit shows up in the current file but does not create a snapshot; this is the `Compare` column of `supported-indices.csv`. SZSE is compared the same way because its two sources write some names differently. Copies that matched the snapshot before them were removed; they remain in git history. To rebuild `snapshots.json` from the files: `./update-archive.py --rebuild`.
 
 History for an index starts at its **Start** date above. Dates before this repository began collecting were backfilled by jcoffi's fork from published change lists; those reconstructions are useful for research but are less reliable than the snapshots taken on the day.
 
@@ -167,14 +167,14 @@ History for an index starts at its **Start** date above. Dates before this repos
 | TOPIX | [JPX](https://www.jpx.co.jp/markets/indices/topix/) | Official weights file, updated monthly; names are in Japanese. |
 | NIFTY 50 | [NIFTY Indices](https://www.niftyindices.com/), NSE archive as fallback | Official list. |
 | CSI 300 / 500 / 1000, SSE | [中证指数](http://www.csindex.com.cn/) | Official lists. |
-| SZSE | [深交所](http://www.szse.cn/) | Official list. |
+| SZSE | [CNINDEX](https://www.cnindex.com.cn/) | Official list from the index's publisher. [深交所](http://www.szse.cn/) (the exchange) is the backup. |
 
 Index providers own their indices and usually license constituent data commercially. Check the provider's terms before relying on these files in a commercial product.
 
 ## Adding an index
 
 1. Add a row to `INDICES` in `get-constituents.py`: code, name, fetch function, minimum rows. Reuse a parser (`wikipedia(...)`, `nasdaqomx(...)`, `get_constituents_from_ishares(...)`) where one fits.
-2. Add the index to `supported-indices.csv`, with its source name and URL, and `Compare`: `rows` for an official source, `symbols` for Wikipedia or a fund holdings file.
+2. Add the index to `supported-indices.csv`, with its source name and URL, and `Compare`: `rows` for an official source, `symbols` for Wikipedia, a fund holdings file or an index with a backup source.
 3. Run `./get-constituents.py <code>` and check the output.
 4. Run `./gen-supported-indices-md.py --write` to rebuild the table in this README (the daily run also does this). If you publish the GitHub Pages site, also run `./gen-index-html.py`.
 
