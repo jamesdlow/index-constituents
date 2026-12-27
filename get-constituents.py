@@ -395,8 +395,15 @@ def get_constituents_nikkei225():
 # A result with fewer rows than the minimum counts as a failed fetch, so a
 # broken page never overwrites good data with a short or empty list.
 
-def csindex(code):
-    return lambda: get_constituents_from_csindex(f'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/{code}cons.xls')
+def csindex(code, max_rows=None):
+    # max_rows catches a wrong code: until Dec 2026 csi500 fetched 000500,
+    # a different index with 600 members, which the minimum did not notice.
+    def fetch():
+        df = get_constituents_from_csindex(f'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/{code}cons.xls')
+        if max_rows and len(df) > max_rows:
+            raise ValueError(f'{len(df)} constituents in {code}, expected at most {max_rows}')
+        return df
+    return fetch
 
 
 def slickcharts(page):
@@ -419,9 +426,9 @@ INDICES = [
     ('ftse100', 'FTSE 100', wikipedia('FTSE_100_Index', converter=lambda s: s.replace('.', '-') + '.L'), 95),
 
     # China
-    ('csi300', 'CSI 300', csindex('000300'), 290),
-    ('csi500', 'CSI 500', csindex('000500'), 490),
-    ('csi1000', 'CSI 1000', csindex('000852'), 990),
+    ('csi300', 'CSI 300', csindex('000300', max_rows=310), 290),
+    ('csi500', 'CSI 500', csindex('000905', max_rows=510), 490),
+    ('csi1000', 'CSI 1000', csindex('000852', max_rows=1010), 990),
     ('sse', 'SSE', csindex('000001'), 1000),
     ('szse', 'SZSE', get_constituents_szse, 400),
 
