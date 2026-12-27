@@ -147,7 +147,7 @@ Snapshots from before this fork come from jcoffi's daily archive (`$PATH` like `
 
 History for an index starts at its **Start** date above. Dates before this repository began collecting were backfilled by jcoffi's fork from published change lists; those reconstructions are useful for research but are less reliable than the snapshots taken on the day.
 
-**Gap in CSI 500:** there are no snapshots between February 2024 and 27 December 2026. The ones from April 2025 on held a different index and were removed (see the [change log](CHANGELOG.md)), so a lookup for a date in that gap returns the February 2024 list.
+**Gap in CSI 500:** there are no snapshots between February 2024 and 27 December 2026. The ones from April 2025 on held a different index and were removed, so a lookup for a date in that gap returns the February 2024 list.
 
 ### Historical tools
 * `get-constituents-historical.py` (from yfiua) backfills snapshots from Wikipedia page revisions and the Wayback Machine, for example `python get-constituents-historical.py --indices nifty50`.
