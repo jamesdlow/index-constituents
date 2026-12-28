@@ -143,7 +143,7 @@ df = pd.read_csv(f"{BASE}/{path}/constituents-sp500.csv")
 
 The GitHub Action runs `update-daily.sh` every day at 22:00 UTC: `get-constituents.py` fetches every index and records the result in `updated.json`, then `update-archive.py` copies each list that differs from its latest snapshot into `docs/YYYY/MM/DD/` and adds it to `snapshots.json`.
 
-Snapshots from before this fork come from jcoffi's daily archive (`$PATH` like `2024/06/24`) and yfiua's monthly archive (`$PATH` like `2023/07`, taken on the 1st). A new snapshot is kept only when the list differs from the one before it, ignoring row order (Slickcharts reorders by weight daily). For lists from Wikipedia and fund holdings files (Slickcharts, iShares, Xtrackers), where company names get reworded often, only the symbols are compared, so a name-only edit shows up in the current file but does not create a snapshot; this is the `Compare` column of `supported-indices.csv`. SZSE is compared the same way because its two sources write some names differently. Copies that matched the snapshot before them were removed; they remain in git history. To rebuild `snapshots.json` from the files: `./update-archive.py --rebuild`.
+Snapshots from before this fork come from jcoffi's daily archive (`$PATH` like `2024/06/24`) and yfiua's monthly archive (`$PATH` like `2023/07`, taken on the 1st). A new snapshot is kept only when the list differs from the one before it, ignoring row order (Slickcharts reorders by weight daily). For lists from Wikipedia and fund holdings files (Slickcharts, iShares, Xtrackers), where company names get reworded often, only the symbols are compared, so a name-only edit shows up in the current file but does not create a snapshot; this is the `Compare` column of `supported-indices.csv`. SZSE and NIFTY 50 are compared the same way because their backup sources write some names differently. Copies that matched the snapshot before them were removed; they remain in git history. To rebuild `snapshots.json` from the files: `./update-archive.py --rebuild`.
 
 History for an index starts at its **Start** date above. Dates before this repository began collecting were backfilled by jcoffi's fork from published change lists; those reconstructions are useful for research but are less reliable than the snapshots taken on the day.
 
@@ -167,7 +167,7 @@ History for an index starts at its **Start** date above. Dates before this repos
 | OMXS30, Nasdaq Brazil / Canada / Mexico / Global | [Nasdaq OMX index site](https://indexes.nasdaqomx.com/) | Daily weightings export. |
 | Nikkei 225 | [Nikkei Indexes](https://indexes.nikkei.co.jp/en/nkave/) | Official weights file, English names. |
 | TOPIX | [JPX](https://www.jpx.co.jp/markets/indices/topix/) | Official weights file, updated monthly; names are in Japanese. |
-| NIFTY 50 | [NIFTY Indices](https://www.niftyindices.com/), NSE archive as fallback | Official list. |
+| NIFTY 50 | [NIFTY Indices](https://www.niftyindices.com/), NSE archive as fallback | Official list. [Wikipedia](https://en.wikipedia.org/wiki/NIFTY_50) is the backup when both refuse the request. |
 | CSI 300 / 500 / 1000, SSE | [中证指数](http://www.csindex.com.cn/) | Official lists. |
 | SZSE | [CNINDEX](https://www.cnindex.com.cn/) | Official list from the index's publisher. [深交所](http://www.szse.cn/) (the exchange) is the backup. |
 

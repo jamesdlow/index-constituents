@@ -255,24 +255,35 @@ def get_constituents_from_ishares(url, symbol_converter=None, ticker_pattern=r'[
 # --- Index-specific fetchers ---
 
 def get_constituents_nifty50():
-    # Official NIFTY indices list first, then the NSE archive copy.
+    # Official NIFTY indices list first, then the NSE archive copy, then
+    # Wikipedia: both official sites refuse some of GitHub's servers.
     urls = [
         'https://niftyindices.com/IndexConstituent/ind_nifty50list.csv',
         'https://archives.nseindia.com/content/indices/ind_nifty50list.csv',
     ]
-    last_exc = None
+    errors = []
     for url in urls:
         try:
             r = requests.get(url, headers=browser_headers(), timeout=30)
             r.raise_for_status()
             df = pd.read_csv(io.StringIO(r.text), dtype=str)
-            df = df[['Symbol', 'Company Name']].copy()
+            df = df[['Symbol', 'Company Name']].dropna()
+            if len(df) < 50:
+                raise ValueError(f'only {len(df)} constituents on {url}')
             df.columns = ['Symbol', 'Name']
             df['Symbol'] = df['Symbol'].str.upper().str.replace(r'\.NS$', '', regex=True) + '.NS'
             return df
         except Exception as e:
-            last_exc = e
-    raise last_exc
+            print(f'  {url} failed: {e}')
+            errors.append(str(e))
+    try:
+        df = get_constituents_from_wikipedia('https://en.wikipedia.org/wiki/NIFTY_50', suffix='.NS').dropna()
+        if len(df) < 50:
+            raise ValueError(f'only {len(df)} constituents on Wikipedia')
+    except Exception as e:
+        raise RuntimeError('; '.join(errors + [str(e)])) from e
+    NOTES['nifty50'] = ['fetched from the backup source, Wikipedia']
+    return df
 
 
 def get_constituents_russell2000():
