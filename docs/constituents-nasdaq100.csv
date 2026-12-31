@@ -42,8 +42,8 @@ STX,Seagate Technology Holdings PLC Ordinary Shares (Ireland)
 WDC,Western Digital Corp.
 VRTX,Vertex Pharmaceuticals Inc
 ADP,Automatic Data Processing
-SBUX,Starbucks Corp
 PDD,PDD Holdings Inc. American Depositary Shares
+SBUX,Starbucks Corp
 BKNG,Booking Holdings Inc. Common Stock
 REGN,Regeneron Pharmaceuticals Inc
 ABNB,"Airbnb, Inc. Class A Common Stock"
@@ -57,14 +57,14 @@ CTAS,Cintas Corp
 MNST,Monster Beverage Corporation
 MDLZ,"Mondelez International, Inc. Class A"
 HLT,Hilton Worldwide Holdings Inc. Common Stock
-ADBE,Adobe Inc.
 SNPS,Synopsys Inc
+ADBE,Adobe Inc.
 GM,General Motors Company Common Stock
 DASH,"DoorDash, Inc. Class A Common Stock"
 CDNS,Cadence Design Systems
 MELI,"Mercado Libre, Inc"
-HON,"Honeywell International, Inc."
 DDOG,"Datadog, Inc. Class A Common Stock"
+HON,"Honeywell International, Inc."
 INTU,Intuit Inc
 ORLY,"O'Reilly Automotive, Inc."
 MPWR,"Monolithic Power Systems, Inc."
@@ -82,9 +82,9 @@ XEL,"Xcel Energy, Inc."
 FANG,"Diamondback Energy, Inc."
 BKR,Baker Hughes Company
 KDP,Keurig Dr Pepper Inc.
-ROP,"Roper Technologies, Inc. Common Stock"
 PYPL,"PayPal Holdings, Inc. Common Stock"
 ADSK,Autodesk Inc
+ROP,"Roper Technologies, Inc. Common Stock"
 EXC,Exelon Corporation
 TRI,Thomson Reuters Corporation Common Shares
 FER,Ferrovial N.V. Ordinary Shares
@@ -92,8 +92,8 @@ PAYX,Paychex Inc
 WDAY,"Workday, Inc. Class A Common Stock"
 TTWO,Take-Two Interactive Software Inc
 MDLN,Medline Inc. Class A common stock
-RKLB,Rocket Lab Corporation Common Stock
 GEHC,GE HealthCare Technologies Inc. Common Stock
+RKLB,Rocket Lab Corporation Common Stock
 AXON,"Axon Enterprise, Inc. Common Stock"
 ALAB,"Astera Labs, Inc. Common Stock"
 TER,"Teradyne, Inc. Common Stock"
