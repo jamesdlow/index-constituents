@@ -316,7 +316,7 @@ def lookup_isin_openfigi(isin, exch_code):
     return (data[0].get('ticker'), data[0].get('name')) if data else (None, None)
 
 
-def get_constituents_from_xtrackers(fund_isin, exch_code, suffix, code):
+def get_constituents_from_xtrackers(fund_isin, exch_code, suffix, code, min_rows):
     # Xtrackers (DWS) holdings export for a fund that fully replicates its
     # index. It lists ISINs, not tickers: known ISINs map through
     # isin-tickers.csv, unknown ones are looked up on OpenFIGI, saved to the
@@ -330,10 +330,16 @@ def get_constituents_from_xtrackers(fund_isin, exch_code, suffix, code):
     df = raw.iloc[header + 1:].copy()
     df.columns = raw.iloc[header].astype(str).values
     # Shares only, with a real ISIN and a name: drops cash, futures and
-    # unnamed money-market lines.
-    df = df[df['Type of Security'].isin(['Aktien', 'Equity'])
+    # unnamed money-market lines. Preference shares (VW, Henkel) have been
+    # labelled separately since late December 2026.
+    keep = (df['Type of Security'].isin(['Aktien', 'Equity', 'Preferred Stock', 'Vorzugsaktien'])
             & df['ISIN'].str.fullmatch(r'[A-Z]{2}[A-Z0-9]{9}[0-9]', na=False)
-            & (df['Name'].str.strip() != '-')]
+            & (df['Name'].str.strip() != '-'))
+    if keep.sum() < min_rows:
+        out = df[~keep & df['Name'].notna()]
+        skipped = [f'{n} ({t})' for n, t in zip(out['Name'], out['Type of Security'])]
+        raise ValueError(f'only {keep.sum()} shares, expected at least {min_rows}; skipped: {", ".join(skipped)}')
+    df = df[keep]
 
     tickers = pd.read_csv(ISIN_TICKERS_FILE, dtype=str)
     known = dict(zip(tickers['ISIN'], zip(tickers['Symbol'], tickers['Name'])))
@@ -358,7 +364,7 @@ def get_constituents_from_xtrackers(fund_isin, exch_code, suffix, code):
 def get_constituents_dax():
     # Holdings of the Xtrackers DAX UCITS ETF, which holds the whole index.
     # Every member gets .DE (Xetra), including Airbus and Qiagen.
-    return get_constituents_from_xtrackers('LU0274211480', 'GY', '.DE', 'dax')
+    return get_constituents_from_xtrackers('LU0274211480', 'GY', '.DE', 'dax', min_rows=40)
 
 
 def get_constituents_topix():
